@@ -256,6 +256,10 @@ replace_in_file \
 assert_failure_contains "extension privacy manifest has an unexpected NSPrivacyAccessedAPITypes.1.NSPrivacyAccessedAPITypeReasons.0"
 
 reset_fixture
+plutil -insert NSPrivacyAccessedAPITypes -json '[]' "$fixture_root/HourleafWatch/PrivacyInfo.xcprivacy"
+assert_failure_contains "Watch app privacy manifest must omit NSPrivacyAccessedAPITypes"
+
+reset_fixture
 replace_in_file \
     "$fixture_root/Hourleaf.xcodeproj/project.pbxproj" \
     's/MARKETING_VERSION = 1.0.8;/MARKETING_VERSION = 0.9.0;/g'

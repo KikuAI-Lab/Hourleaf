@@ -228,10 +228,9 @@ if plutil -extract NSPrivacyAccessedAPITypes.2 raw -o - "$extension_manifest_fil
 fi
 
 assert_common_privacy_contract "$watch_manifest_file" "Watch app"
-watch_accessed_api_types="$(plutil -extract NSPrivacyAccessedAPITypes json -o - "$watch_manifest_file" 2>/dev/null)" \
-    || fail "Watch app privacy manifest is missing NSPrivacyAccessedAPITypes"
-[[ "$watch_accessed_api_types" == "[]" ]] \
-    || fail "Watch app privacy manifest declares a required-reason API category"
+if plutil -extract NSPrivacyAccessedAPITypes json -o - "$watch_manifest_file" >/dev/null 2>&1; then
+    fail "Watch app privacy manifest must omit NSPrivacyAccessedAPITypes"
+fi
 
 app_entitlements_file="$repo_root/Hourleaf/Hourleaf.entitlements"
 extension_entitlements_file="$repo_root/HourleafQuickSurfaces/HourleafQuickSurfaces.entitlements"
