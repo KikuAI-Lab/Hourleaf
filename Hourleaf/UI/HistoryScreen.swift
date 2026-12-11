@@ -34,7 +34,9 @@ struct HistoryScreen: View {
                             .environmentObject(model)
                     } label: {
                         Label("history.recently_deleted", systemImage: "trash")
+                            .labelStyle(.iconOnly)
                     }
+                    .accessibilityLabel(Text("history.recently_deleted"))
                     .accessibilityIdentifier("recentlyDeletedButton")
                 }
             }
@@ -145,6 +147,7 @@ struct HistoryScreen: View {
                     Image(systemName: "chevron.left")
                         .frame(width: 44, height: 44)
                 }
+                .hourleafIconAction()
                 .disabled(month <= model.settings.ledgerStartMonth)
                 .accessibilityLabel(Text("history.calendar.previous_month"))
                 .accessibilityIdentifier("historyCalendarPreviousMonthButton")
@@ -152,6 +155,8 @@ struct HistoryScreen: View {
                 Spacer()
                 Text(AppDateText.month(month))
                     .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("historyCalendarMonth")
                 Spacer()
 
@@ -162,6 +167,7 @@ struct HistoryScreen: View {
                     Image(systemName: "chevron.right")
                         .frame(width: 44, height: 44)
                 }
+                .hourleafIconAction()
                 .disabled(month >= model.currentMonth)
                 .accessibilityLabel(Text("history.calendar.next_month"))
                 .accessibilityIdentifier("historyCalendarNextMonthButton")
@@ -218,6 +224,7 @@ struct HistoryScreen: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(AppDateText.day(day)))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityValue(
             hasEntries
                 ? Text(String(

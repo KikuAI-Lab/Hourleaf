@@ -51,13 +51,14 @@ struct QuickEntryView: View {
                     if shouldShowQuickSurfaceTimer {
                         QuickSurfaceTimerRow(manualDraftIsPristine: manualDraftIsPristine)
                     }
-                    entryCard
+                    entryForm
+                    Divider()
                     monthSummary
                 }
                 .padding(.horizontal)
                 .padding(.vertical, usesCompactVerticalLayout ? 12 : 16)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Color(.systemBackground))
             .navigationBarTitleDisplayMode(.inline)
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
@@ -139,11 +140,8 @@ struct QuickEntryView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
-        .padding()
-        .background(
-            Color.accentColor.opacity(0.09),
-            in: RoundedRectangle(cornerRadius: 18, style: .continuous)
-        )
+        .padding(.bottom, 12)
+        .overlay(alignment: .bottom) { Divider() }
     }
 
     @ViewBuilder
@@ -154,7 +152,7 @@ struct QuickEntryView: View {
             Text(state.reviewActionKey)
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
-        .buttonStyle(.bordered)
+        .hourleafSecondaryAction()
         .accessibilityLabel(Text(verbatim: title))
         .accessibilityValue(Text(state.statusKey))
         .accessibilityIdentifier("previousReportBanner")
@@ -171,7 +169,7 @@ struct QuickEntryView: View {
             }
             .frame(maxWidth: .infinity, minHeight: 44)
         }
-        .buttonStyle(.borderedProminent)
+        .hourleafPrimaryAction()
         .tint(Color.accentColor)
         .disabled(isSendingPreviousReport)
         .accessibilityIdentifier("sendPreviousReportNowButton")
@@ -189,7 +187,7 @@ struct QuickEntryView: View {
         }
     }
 
-    private var entryCard: some View {
+    private var entryForm: some View {
         VStack(spacing: usesCompactVerticalLayout ? 14 : 16) {
             Picker("entry.type", selection: $kind) {
                 ForEach(EntryKind.allCases) { item in
@@ -227,17 +225,13 @@ struct QuickEntryView: View {
                     }
                 }
                 .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, usesCompactVerticalLayout ? 11 : 13)
+                .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .buttonStyle(.borderedProminent)
+            .hourleafPrimaryAction()
             .tint(Color.accentColor)
             .disabled(isSaving || (hours == 0 && minutes == 0))
             .accessibilityIdentifier("saveEntryButton")
         }
-        .padding(.horizontal)
-        .padding(.vertical, usesCompactVerticalLayout ? 14 : 16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     @ViewBuilder
@@ -288,20 +282,15 @@ struct QuickEntryView: View {
             Divider()
             bibleStudyCounter(for: month)
         }
-        .padding(.horizontal)
-        .padding(.vertical, usesCompactVerticalLayout ? 14 : 16)
-        .background(
-            Color(.secondarySystemGroupedBackground),
-            in: RoundedRectangle(cornerRadius: 22, style: .continuous)
-        )
     }
 
     private func summaryMetric(_ key: LocalizedStringKey, minutes: Int, trailing: Bool = false) -> some View {
         VStack(alignment: trailing ? .trailing : .leading, spacing: 4) {
             Text(key).font(.caption).foregroundStyle(.secondary)
-            Text(DurationText.format(minutes: minutes)).font(.headline)
+            Text(DurationText.format(minutes: minutes)).font(.headline.monospacedDigit())
         }
         .frame(maxWidth: .infinity, alignment: trailing ? .trailing : .leading)
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder
@@ -339,9 +328,9 @@ struct QuickEntryView: View {
                 updateBibleStudyCount(count - 1, for: month)
             } label: {
                 Image(systemName: "minus")
-                    .frame(width: 36, height: 36)
+                    .frame(width: 44, height: 44)
             }
-            .buttonStyle(.bordered)
+            .hourleafIconAction()
             .disabled(isUpdating || count <= MonthlyBibleStudyCount.allowedRange.lowerBound)
             .accessibilityLabel(Text("quick.bible_studies.decrease"))
             .accessibilityIdentifier("decreaseBibleStudyCountButton")
@@ -358,9 +347,9 @@ struct QuickEntryView: View {
                 updateBibleStudyCount(count + 1, for: month)
             } label: {
                 Image(systemName: "plus")
-                    .frame(width: 36, height: 36)
+                    .frame(width: 44, height: 44)
             }
-            .buttonStyle(.bordered)
+            .hourleafIconAction()
             .disabled(isUpdating || count >= MonthlyBibleStudyCount.allowedRange.upperBound)
             .accessibilityLabel(Text("quick.bible_studies.increase"))
             .accessibilityIdentifier("increaseBibleStudyCountButton")

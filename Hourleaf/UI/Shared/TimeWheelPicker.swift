@@ -12,69 +12,71 @@ struct TimeWheelPicker: View {
     @State private var selectionFeedback = SelectionHapticFeedback()
 
     var body: some View {
-        HStack(spacing: usesDirectHourEntry ? 8 : 0) {
-            if usesDirectHourEntry {
-                directHourInput
-            } else {
+        HStack(alignment: .top, spacing: 8) {
+            timeColumn(title: String(localized: "time.hours")) {
+                if usesDirectHourEntry {
+                    directHourInput
+                } else {
+                    wheel(
+                        title: String(localized: "time.hours"),
+                        selection: $hours,
+                        values: Array(0...maximumHours)
+                    )
+                }
+            }
+            timeColumn(title: String(localized: "time.minutes")) {
                 wheel(
-                    title: String(localized: "time.hours"),
-                    selection: $hours,
-                    values: Array(0...maximumHours)
+                    title: String(localized: "time.minutes"),
+                    selection: $minutes,
+                    values: Array(0...59)
                 )
             }
-            wheel(
-                title: String(localized: "time.minutes"),
-                selection: $minutes,
-                values: Array(0...59)
-            )
         }
-        .frame(height: wheelHeight)
-        .dynamicTypeSize(.xSmall ... .xxxLarge)
         .onAppear {
             selectionFeedback.prepare()
         }
     }
 
-    private var directHourInput: some View {
-        HStack(spacing: 8) {
-            TextField(String(localized: "time.hours"), value: $hours, format: .number)
-                .keyboardType(.numberPad)
-                .multilineTextAlignment(.center)
-                .font(.title2.monospacedDigit())
-                .textFieldStyle(.roundedBorder)
-                .accessibilityLabel(String(localized: "time.hours"))
-                .accessibilityIdentifier("baselineHoursField")
-                .onChange(of: hours) { _, value in
-                    hours = min(max(0, value), maximumDirectHours)
-                }
-            Text(String(localized: "time.hours"))
+    private func timeColumn<Content: View>(
+        title: String, @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(spacing: 2) {
+            Text(title)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
-                .frame(width: 50, alignment: .leading)
+                .multilineTextAlignment(.center)
+                .accessibilityHidden(true)
+            content()
+                .frame(height: wheelHeight)
         }
         .frame(maxWidth: .infinity)
     }
 
-    private func wheel(title: String, selection: Binding<Int>, values: [Int]) -> some View {
-        ZStack(alignment: .trailing) {
-            Picker(title, selection: feedbackSelection(selection)) {
-                ForEach(values, id: \.self) { value in
-                    Text("\(value)").tag(value)
-                }
+    private var directHourInput: some View {
+        TextField(String(localized: "time.hours"), value: $hours, format: .number)
+            .keyboardType(.numberPad)
+            .multilineTextAlignment(.center)
+            .font(.title2.monospacedDigit())
+            .textFieldStyle(.roundedBorder)
+            .frame(maxWidth: 120)
+            .accessibilityLabel(String(localized: "time.hours"))
+            .accessibilityIdentifier("baselineHoursField")
+            .onChange(of: hours) { _, value in
+                hours = min(max(0, value), maximumDirectHours)
             }
-            .pickerStyle(.wheel)
-            .accessibilityLabel(title)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipped()
+    }
 
-            Text(title)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-                .frame(width: 50, alignment: .leading)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
+    private func wheel(title: String, selection: Binding<Int>, values: [Int]) -> some View {
+        Picker(title, selection: feedbackSelection(selection)) {
+            ForEach(values, id: \.self) { value in
+                Text("\(value)").monospacedDigit().tag(value)
+            }
         }
+        .pickerStyle(.wheel)
+        .dynamicTypeSize(.xSmall ... .xxxLarge)
+        .accessibilityLabel(title)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
         .contentShape(Rectangle())
     }
 

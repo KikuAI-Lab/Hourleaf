@@ -2,6 +2,7 @@ import SwiftUI
 
 struct QuickSurfaceTimerRow: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let manualDraftIsPristine: Bool
 
     @State private var presentedReview: TimerReviewPresentation?
@@ -16,11 +17,8 @@ struct QuickSurfaceTimerRow: View {
                 unavailableRow
             }
         }
-        .padding(14)
-        .background(
-            Color(.secondarySystemGroupedBackground),
-            in: RoundedRectangle(cornerRadius: 18, style: .continuous)
-        )
+        .padding(.bottom, 12)
+        .overlay(alignment: .bottom) { Divider() }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("quickSurfaceTimerRow")
         .onChange(of: model.quickSurfaceState) { _, state in
@@ -114,26 +112,32 @@ struct QuickSurfaceTimerRow: View {
         actionIdentifier: String,
         action: @escaping () -> Void
     ) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: symbol)
-                .font(.title3)
-                .foregroundStyle(Color.accentColor)
-                .frame(width: 28)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.headline)
-                Text(detail)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: symbol)
+                    .font(.title3)
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 28)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.headline)
+                    Text(detail)
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Button(actionTitle, action: action)
-                .buttonStyle(.bordered)
-                .tint(Color.accentColor)
-                .disabled(model.isQuickSurfaceActionInFlight)
-                .accessibilityIdentifier(actionIdentifier)
+            Button(action: action) {
+                Text(actionTitle)
+                    .frame(minHeight: 44)
+            }
+            .hourleafSecondaryAction()
+            .disabled(model.isQuickSurfaceActionInFlight)
+            .accessibilityIdentifier(actionIdentifier)
         }
     }
 

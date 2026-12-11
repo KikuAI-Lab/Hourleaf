@@ -8,15 +8,18 @@ struct ReportReviewView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 16) {
                 lifecycleHeader
-                calculationCard
-                reportTextCard
+                Divider()
+                calculation
+                Divider()
+                reportText
+                Divider()
                 entryList
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color(.systemBackground))
         .navigationTitle("report.review.title")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
@@ -36,11 +39,10 @@ struct ReportReviewView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
-        .hourleafReportCard()
         .accessibilityElement(children: .combine)
     }
 
-    private var calculationCard: some View {
+    private var calculation: some View {
         let reportedCreditHours = String(
             format: String(localized: "duration.hours_format"),
             draft.report.creditHours
@@ -48,6 +50,7 @@ struct ReportReviewView: View {
         return VStack(alignment: .leading, spacing: 10) {
             Text(String(format: String(localized: "report.entries_count_format"), draft.entries.count))
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             breakdownRow(
                 key: "report.breakdown.service_format",
@@ -97,7 +100,6 @@ struct ReportReviewView: View {
             }
         }
         .font(.subheadline)
-        .hourleafReportCard()
         .accessibilityIdentifier("reportCalculationBreakdown")
     }
 
@@ -108,27 +110,28 @@ struct ReportReviewView: View {
             || draft.report.creditCarryOut > 0
     }
 
-    private var reportTextCard: some View {
+    private var reportText: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("report.preview")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             Text(draft.text)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .background(
-                    Color(.tertiarySystemGroupedBackground),
-                    in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    Color(.secondarySystemGroupedBackground),
+                    in: RoundedRectangle(cornerRadius: 12)
                 )
                 .accessibilityIdentifier("reportPreview")
         }
-        .hourleafReportCard()
     }
 
     private var entryList: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(String(format: String(localized: "report.entries_count_format"), draft.entries.count))
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             if draft.entries.isEmpty {
                 Text("history.empty")
@@ -160,7 +163,6 @@ struct ReportReviewView: View {
                 }
             }
         }
-        .hourleafReportCard()
         .accessibilityIdentifier("reportReviewEntryList")
     }
 
@@ -182,7 +184,7 @@ struct ReportReviewView: View {
             }
             .frame(maxWidth: .infinity, minHeight: 44)
         }
-        .buttonStyle(.borderedProminent)
+        .hourleafPrimaryAction()
         .tint(Color.accentColor)
         .disabled(model.reviewingReportMonths.contains(draft.month))
         .padding(.horizontal)
@@ -193,15 +195,5 @@ struct ReportReviewView: View {
 
     private func breakdownRow(key: String.LocalizationValue, value: String) -> some View {
         Text(String(format: String(localized: key), value))
-    }
-}
-
-private extension View {
-    func hourleafReportCard() -> some View {
-        padding()
-            .background(
-                Color(.secondarySystemGroupedBackground),
-                in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-            )
     }
 }

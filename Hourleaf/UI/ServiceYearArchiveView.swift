@@ -85,16 +85,18 @@ struct ServiceYearArchiveView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                statusCard
-                summaryCard
+            VStack(alignment: .leading, spacing: 16) {
+                statusHeader
+                Divider()
+                summary
                 if !periodArchives.isEmpty {
-                    historyCard
+                    Divider()
+                    history
                 }
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color(.systemBackground))
         .navigationTitle("service_year.review.title")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
@@ -102,7 +104,7 @@ struct ServiceYearArchiveView: View {
         }
     }
 
-    private var statusCard: some View {
+    private var statusHeader: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(status.localizationKey, systemImage: status.symbolName)
                 .font(.headline)
@@ -113,12 +115,11 @@ struct ServiceYearArchiveView: View {
             ))
             .font(.title3.bold())
         }
-        .hourleafArchiveCard()
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("serviceYearArchiveState")
     }
 
-    private var summaryCard: some View {
+    private var summary: some View {
         let recorded = DurationText.format(minutes: draft.actualServiceMinutes)
         let baseline = DurationText.format(minutes: draft.baselineServiceMinutes)
         let total = DurationText.format(minutes: draft.actualServiceMinutes + draft.baselineServiceMinutes)
@@ -140,13 +141,13 @@ struct ServiceYearArchiveView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .hourleafArchiveCard()
     }
 
-    private var historyCard: some View {
+    private var history: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("service_year.archive.history")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             ForEach(periodArchives) { archive in
                 VStack(alignment: .leading, spacing: 5) {
                     HStack(alignment: .firstTextBaseline) {
@@ -172,7 +173,6 @@ struct ServiceYearArchiveView: View {
                 }
             }
         }
-        .hourleafArchiveCard()
     }
 
     @ViewBuilder
@@ -190,7 +190,7 @@ struct ServiceYearArchiveView: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .buttonStyle(.borderedProminent)
+            .hourleafPrimaryAction()
             .tint(Color.accentColor)
             .disabled(isBusy)
             .padding(.horizontal)
@@ -210,15 +210,5 @@ struct ServiceYearArchiveView: View {
             format: String(localized: "service_year.archive.correction_format"),
             archive.version - 1
         )
-    }
-}
-
-private extension View {
-    func hourleafArchiveCard() -> some View {
-        padding()
-            .background(
-                Color(.secondarySystemGroupedBackground),
-                in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-            )
     }
 }

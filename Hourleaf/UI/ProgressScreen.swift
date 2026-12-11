@@ -77,19 +77,26 @@ struct ProgressScreen: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 18) {
+                VStack(alignment: .leading, spacing: 0) {
                     monthSelector
-                    totalsCard
-                    serviceYearCard
+                        .padding(.bottom, 6)
+                    monthTotals
+                    Divider()
+                    serviceYearProgress
                     if selectedServiceYearStart != currentPace.start.monthKey {
-                        selectedServiceYearArchiveCard
+                        Divider()
+                        selectedServiceYearArchive
                     }
-                    reportLifecycleCard
-                    reportVersionHistory
+                    Divider()
+                    reportStatus
+                    if !monthSnapshots.isEmpty {
+                        Divider()
+                        reportVersionHistory
+                    }
                 }
                 .padding()
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Color(.systemBackground))
             .navigationTitle("progress.title")
             .sheet(item: $sharePayload) { payload in
                 ActivityView(text: payload.text) { _ in
@@ -127,6 +134,7 @@ struct ProgressScreen: View {
                 Image(systemName: "chevron.left")
                     .frame(width: 44, height: 44)
             }
+            .hourleafIconAction()
             .disabled(selectedMonth <= earliestMonth)
             .accessibilityLabel("report.month.previous")
             .accessibilityIdentifier("previousReportMonthButton")
@@ -134,6 +142,8 @@ struct ProgressScreen: View {
             Spacer()
             Text(AppDateText.month(selectedMonth))
                 .font(.title3.bold())
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("selectedReportMonth")
             Spacer()
 
@@ -143,6 +153,7 @@ struct ProgressScreen: View {
                 Image(systemName: "chevron.right")
                     .frame(width: 44, height: 44)
             }
+            .hourleafIconAction()
             .disabled(selectedMonth >= model.currentMonth)
             .accessibilityLabel("report.month.next")
             .accessibilityIdentifier("nextReportMonthButton")
@@ -150,36 +161,33 @@ struct ProgressScreen: View {
         .accessibilityElement(children: .contain)
     }
 
-    private var totalsCard: some View {
+    private var monthTotals: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("progress.month_total")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             Group {
                 if dynamicTypeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 12) {
                         monthMetric(
                             title: String(localized: "entry.kind.service"),
-                            value: DurationText.format(minutes: draft.report.rawServiceMinutes),
-                            color: Color.accentColor
+                            value: DurationText.format(minutes: draft.report.rawServiceMinutes)
                         )
                         monthMetric(
                             title: String(localized: "entry.kind.credit"),
-                            value: DurationText.format(minutes: draft.report.rawCreditMinutes),
-                            color: .orange
+                            value: DurationText.format(minutes: draft.report.rawCreditMinutes)
                         )
                     }
                 } else {
                     HStack {
                         monthMetric(
                             title: String(localized: "entry.kind.service"),
-                            value: DurationText.format(minutes: draft.report.rawServiceMinutes),
-                            color: Color.accentColor
+                            value: DurationText.format(minutes: draft.report.rawServiceMinutes)
                         )
                         Divider().frame(height: 44)
                         monthMetric(
                             title: String(localized: "entry.kind.credit"),
-                            value: DurationText.format(minutes: draft.report.rawCreditMinutes),
-                            color: .orange
+                            value: DurationText.format(minutes: draft.report.rawCreditMinutes)
                         )
                     }
                 }
@@ -194,10 +202,10 @@ struct ProgressScreen: View {
                 .foregroundStyle(.secondary)
             }
         }
-        .hourleafCard()
+        .padding(.vertical, 16)
     }
 
-    private var serviceYearCard: some View {
+    private var serviceYearProgress: some View {
         let pace = currentPace
 
         return VStack(alignment: .leading, spacing: 12) {
@@ -207,6 +215,7 @@ struct ProgressScreen: View {
             ))
             .font(.headline)
             .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("currentServiceYearRange")
 
             Group {
@@ -233,7 +242,7 @@ struct ProgressScreen: View {
             .accessibilityValue(DurationText.format(minutes: pace.actualMinutes))
 
         }
-        .hourleafCard()
+        .padding(.vertical, 16)
         .accessibilityElement(children: .contain)
     }
 
@@ -259,7 +268,7 @@ struct ProgressScreen: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    private var selectedServiceYearArchiveCard: some View {
+    private var selectedServiceYearArchive: some View {
         let yearDraft = selectedServiceYearDraft
         let totalMinutes = yearDraft.actualServiceMinutes + yearDraft.baselineServiceMinutes
         let status = selectedServiceYearStatus
@@ -300,25 +309,26 @@ struct ProgressScreen: View {
                     Label(serviceYearActionKey(for: status), systemImage: "chevron.right")
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.bordered)
+                .hourleafSecondaryAction()
                 .accessibilityIdentifier("reviewServiceYearButton")
             }
         }
-        .hourleafCard()
+        .padding(.vertical, 16)
         .accessibilityElement(children: .contain)
     }
 
-    private var reportLifecycleCard: some View {
+    private var reportStatus: some View {
         VStack(alignment: .leading, spacing: 14) {
             Label(reportStateKey, systemImage: reportStateSymbol)
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("reportLifecycleState")
             reportExplanation
             reportBreakdown
             reportTextPreview
             reportAction
         }
-        .hourleafCard()
+        .padding(.vertical, 16)
     }
 
     @ViewBuilder
@@ -380,8 +390,8 @@ struct ProgressScreen: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
             .background(
-                Color(.tertiarySystemGroupedBackground),
-                in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                Color(.secondarySystemGroupedBackground),
+                in: RoundedRectangle(cornerRadius: 12)
             )
             .accessibilityIdentifier("reportPreview")
     }
@@ -406,7 +416,7 @@ struct ProgressScreen: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.borderedProminent)
+                .hourleafPrimaryAction()
                 .tint(Color.accentColor)
                 .disabled(isSendingImmediately)
                 .accessibilityIdentifier("sendReportNowButton")
@@ -422,7 +432,7 @@ struct ProgressScreen: View {
                     )
                     .frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.bordered)
+                .hourleafSecondaryAction()
                 .disabled(isSendingImmediately)
                 .accessibilityIdentifier("reportReviewButton")
 
@@ -454,7 +464,7 @@ struct ProgressScreen: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .buttonStyle(.borderedProminent)
+            .hourleafPrimaryAction()
             .tint(Color.accentColor)
             .disabled(model.preparingReportMonths.contains(selectedMonth))
             .accessibilityIdentifier("prepareReportButton")
@@ -482,7 +492,7 @@ struct ProgressScreen: View {
                         }
                         .frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    .buttonStyle(.bordered)
+                    .hourleafSecondaryAction()
                     .disabled(model.markingSentSnapshotIDs.contains(currentSnapshot.id))
                     .accessibilityIdentifier("markReportSentButton")
                 }
@@ -512,7 +522,7 @@ struct ProgressScreen: View {
             Label("report.action.share_prepared", systemImage: "square.and.arrow.up")
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
-        .buttonStyle(.borderedProminent)
+        .hourleafPrimaryAction()
         .tint(Color.accentColor)
         .accessibilityIdentifier("sharePreparedReportButton")
     }
@@ -528,51 +538,49 @@ struct ProgressScreen: View {
         }
     }
 
-    @ViewBuilder
     private var reportVersionHistory: some View {
-        if !monthSnapshots.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("report.history")
-                    .font(.headline)
-                ForEach(monthSnapshots) { snapshot in
-                    DisclosureGroup {
-                        Text(snapshot.receipt.text)
-                            .textSelection(.enabled)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.vertical, 8)
-                        if snapshot.legacyCalculationUnavailable {
-                            Text("report.snapshot.legacy")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
-                    } label: {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Image(systemName: snapshot.receipt.confirmedSentAt == nil ? "doc" : "checkmark.circle.fill")
-                                .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(snapshotVersionTitle(snapshot))
-                                    .font(.headline)
-                                Text(snapshot.receipt.confirmedSentAt == nil ? "report.state.prepared" : "report.state.sent")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                if snapshot.id != selectedStateRecord?.currentSnapshotID {
-                                    Text("report.snapshot.earlier")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                            Spacer(minLength: 8)
-                            Text(snapshot.receipt.preparedAt, style: .date)
+        VStack(alignment: .leading, spacing: 12) {
+            Text("report.history")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(monthSnapshots) { snapshot in
+                DisclosureGroup {
+                    Text(snapshot.receipt.text)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 8)
+                    if snapshot.legacyCalculationUnavailable {
+                        Text("report.snapshot.legacy")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Image(systemName: snapshot.receipt.confirmedSentAt == nil ? "doc" : "checkmark.circle.fill")
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(snapshotVersionTitle(snapshot))
+                                .font(.headline)
+                            Text(snapshot.receipt.confirmedSentAt == nil ? "report.state.prepared" : "report.state.sent")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
+                            if snapshot.id != selectedStateRecord?.currentSnapshotID {
+                                Text("report.snapshot.earlier")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
-                        .accessibilityElement(children: .combine)
+                        Spacer(minLength: 8)
+                        Text(snapshot.receipt.preparedAt, style: .date)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
+                    .accessibilityElement(children: .combine)
                 }
             }
-            .hourleafCard()
-            .accessibilityIdentifier("reportVersionHistory")
         }
+        .padding(.vertical, 16)
+        .accessibilityIdentifier("reportVersionHistory")
     }
 
     private var reportStateKey: LocalizedStringKey {
@@ -616,14 +624,13 @@ struct ProgressScreen: View {
         }
     }
 
-    private func monthMetric(title: String, value: String, color: Color) -> some View {
+    private func monthMetric(title: String, value: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Text(value)
-                .font(.title3.bold())
-                .foregroundStyle(color)
+                .font(.title3.bold().monospacedDigit())
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
@@ -635,15 +642,5 @@ struct ProgressScreen: View {
         } else if model.selectedReportMonth > model.currentMonth {
             model.selectedReportMonth = model.currentMonth
         }
-    }
-}
-
-private extension View {
-    func hourleafCard() -> some View {
-        padding()
-            .background(
-                Color(.secondarySystemGroupedBackground),
-                in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-            )
     }
 }
