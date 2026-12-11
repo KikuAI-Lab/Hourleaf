@@ -534,6 +534,8 @@ final class HourleafAppLauncher: ObservableObject {
                         minutes: 0,
                         note: nil
                     )
+                    // The fixture adds a closed month after the initial empty-store load.
+                    model.selectedReportMonth = previous
                 }
             } else {
                 await model.saveSettings(settings)
