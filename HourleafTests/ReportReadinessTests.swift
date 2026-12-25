@@ -688,15 +688,21 @@ final class ReportReadinessTests: XCTestCase {
     }
 
     func testClosedZeroEntryMonthBecomesReadyOnReconcile() async throws {
-        let repository = makeRepository()
+        let setupDate = june.date(calendar: .hourleaf)
+        let repository = makeRepository(clock: { setupDate })
         try await configureLedgerStart(repository, month: june)
+        let before = try await repository.ledgerSnapshot()
+        XCTAssertTrue(before.reportStates.isEmpty)
 
-        let ledger = try await repository.reconcileReportLifecycle(
-            asOf: makeDate(year: 2026, month: 8, day: 1, hour: 0, minute: 1)
-        )
+        let augustStart = Calendar.hourleaf.startOfDay(for: august.date(calendar: .hourleaf))
+        let asOf = augustStart.addingTimeInterval(60)
+        let ledger = try await repository.reconcileReportLifecycle(asOf: asOf)
         XCTAssertEqual(ledger.reportStates.count, 1)
         XCTAssertEqual(ledger.reportStates.first?.month, july)
         XCTAssertEqual(ledger.reportStates.first?.state, .ready)
+
+        let repeated = try await repository.reconcileReportLifecycle(asOf: asOf)
+        XCTAssertEqual(repeated.reportStates, ledger.reportStates)
     }
 
     func testReviewRejectsFingerprintMismatchWithoutWrites() async throws {
@@ -1207,9 +1213,11 @@ final class ReportReadinessTests: XCTestCase {
         return settings
     }
 
-    private func makeRepository() -> CoreDataLedgerRepository {
+    private func makeRepository(
+        clock: @escaping @Sendable () -> Date = { .now }
+    ) -> CoreDataLedgerRepository {
         let persistence = PersistenceController(inMemory: true, cloudSyncEnabled: false)
-        return CoreDataLedgerRepository(persistence: persistence)
+        return CoreDataLedgerRepository(persistence: persistence, clock: clock)
     }
 
     private func makeRepositoryWithPersistence() -> (PersistenceController, CoreDataLedgerRepository) {

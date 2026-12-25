@@ -182,14 +182,16 @@ final class ReportAppModelTests: XCTestCase {
             date: testDate(year: 2025, month: 3, day: 10),
             hours: 2,
             minutes: 0,
-            note: nil
+            note: nil,
+            occurredAt: now
         )
         _ = try await AddTimeEntryCommand(repository: repository).execute(
             kind: .credit,
             date: testDate(year: 2025, month: 3, day: 11),
             hours: 3,
             minutes: 0,
-            note: nil
+            note: nil,
+            occurredAt: now
         )
         let model = AppModel(
             repository: repository,
