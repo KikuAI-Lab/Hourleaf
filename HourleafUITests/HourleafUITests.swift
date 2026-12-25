@@ -44,6 +44,29 @@ final class HourleafUITests: XCTestCase {
         XCTAssertFalse(app.buttons["markReportSentButton"].exists)
     }
 
+    func testFutureLedgerShowsDateGuidanceAndKeepsSettingsAvailable() {
+        let app = launchApp(additionalArguments: [
+            "-AppleLocale", "en_US", "-ledgerStartsNextMonthUITest",
+            "-hourleafTestNow", "2026-10-02T12:00:00Z"
+        ])
+        let title = app.staticTexts["Check the date"]
+        let date = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'November 2026'")).firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertTrue(date.exists)
+        XCTAssertFalse(app.buttons["saveEntryButton"].exists)
+        app.tabBars.buttons["Progress"].tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertTrue(date.exists)
+        XCTAssertFalse(app.buttons["reportReviewButton"].exists)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Hourleaf-clock"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        app.tabBars.buttons["Settings"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Settings"].isSelected)
+        XCTAssertFalse(title.exists)
+    }
+
     func testProgressDoesNotNavigateBeforeLedgerStart() {
         let app = launchApp(
             additionalArguments: [
@@ -587,11 +610,16 @@ final class HourleafUITests: XCTestCase {
 
         XCTAssertTrue(tabBar.waitForExistence(timeout: 5))
         XCTAssertTrue(elements[0].waitForExistence(timeout: 5))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Hourleaf-quick-entry"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
         for element in elements {
             XCTAssertTrue(element.exists)
             XCTAssertGreaterThanOrEqual(element.frame.minY, app.windows.firstMatch.frame.minY)
             XCTAssertLessThanOrEqual(element.frame.maxY, tabBar.frame.minY)
         }
+        XCTAssertTrue(app.buttons["increaseBibleStudyCountButton"].isHittable)
     }
 
     func testQuickSurfaceTimerIsOffUntilEnabledAndLeavesManualEntryUnchanged() {

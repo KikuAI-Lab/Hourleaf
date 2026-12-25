@@ -1331,9 +1331,9 @@ actor CoreDataLedgerRepository: LedgerRepository, PortableBackupSource {
         do {
             Self.normalizationLock.lock()
             defer { Self.normalizationLock.unlock() }
-            try perform { context in
+            try perform { [clock] context in
                 if try Self.requiresNormalization(in: context) {
-                    try Self.normalize(in: context)
+                    try Self.normalize(in: context, asOf: clock())
                 }
             }
             normalizationComplete = true
@@ -2467,8 +2467,7 @@ private extension CoreDataLedgerRepository {
         return setting.dataRevision < dataRevision
     }
 
-    static func normalize(in context: NSManagedObjectContext) throws {
-        let normalizedAt = Date()
+    static func normalize(in context: NSManagedObjectContext, asOf normalizedAt: Date) throws {
 
         let entryRequest: NSFetchRequest<EntryEntity> = EntryEntity.request()
         let entries = try context.fetch(entryRequest)
@@ -2603,7 +2602,12 @@ private extension CoreDataLedgerRepository {
         let settings = preferredSettingsObject(in: settingsObjects) ?? context.insert(SettingsEntity.self)
         if settingsObjects.isEmpty {
             settings.id = settingsID
-            write(AppSettings(), to: settings)
+            let openingDay = LocalDay(normalizedAt, calendar: .hourleaf)
+            let defaults = AppSettings(
+                ledgerStartMonth: openingDay.monthKey,
+                baselineServiceYearStart: ServiceYearCalculator.serviceYearStart(containing: openingDay).monthKey
+            )
+            write(defaults, to: settings)
         } else if settings.id == nil {
             settings.id = settingsID
         }

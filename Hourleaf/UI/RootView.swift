@@ -92,15 +92,32 @@ struct RootView: View {
         geometry.safeAreaInsets.bottom + 57
     }
 
+    @ViewBuilder
+    private func datedTab<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        if model.currentMonth < model.settings.ledgerStartMonth {
+            ContentUnavailableView {
+                Label("ledger.future.title", systemImage: "calendar")
+            } description: {
+                Text(String(
+                    format: String(localized: "ledger.future.message"),
+                    AppDateText.month(model.settings.ledgerStartMonth)
+                ))
+            }
+            .accessibilityIdentifier("futureLedgerStart")
+        } else {
+            content()
+        }
+    }
+
     private var tabs: some View {
         TabView(selection: $model.selectedTab) {
-            QuickEntryView()
+            datedTab { QuickEntryView() }
                 .tabItem { Label("tab.add", systemImage: "plus.circle.fill") }
                 .tag(AppModel.Tab.add)
             HistoryScreen()
                 .tabItem { Label("tab.history", systemImage: "clock.arrow.circlepath") }
                 .tag(AppModel.Tab.history)
-            ProgressScreen()
+            datedTab { ProgressScreen() }
                 .tabItem { Label("tab.progress", systemImage: "chart.bar.fill") }
                 .tag(AppModel.Tab.progress)
             SettingsScreen(dataManagementActions: dataManagementActions)

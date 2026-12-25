@@ -1,4 +1,5 @@
 import XCTest
+import os
 @testable import Hourleaf
 
 @MainActor
@@ -20,6 +21,46 @@ final class ReportAppModelTests: XCTestCase {
             ),
             "Prepared immutable snapshot"
         )
+    }
+
+    func testNewLedgerUsesOneClockForOpeningMonthAndServiceYearAndKeepsBothOnReopen() async throws {
+        let persistence = PersistenceController(inMemory: true, cloudSyncEnabled: false)
+        let opening = testDate(year: 2026, month: 8, day: 15)
+        let august = CoreDataLedgerRepository(persistence: persistence, clock: { opening })
+        let initial = try await august.loadSettings()
+        XCTAssertEqual(initial.ledgerStartMonth, MonthKey(year: 2026, month: 8))
+        XCTAssertEqual(initial.baselineServiceYearStart, MonthKey(year: 2025, month: 9))
+
+        let later = testDate(year: 2026, month: 10, day: 2)
+        let reopened = CoreDataLedgerRepository(persistence: persistence, clock: { later })
+        let saved = try await reopened.loadSettings()
+        XCTAssertEqual(saved, initial)
+    }
+
+    func testForegroundAfterClockCorrectionRestoresTheFirstValidReportMonth() async throws {
+        let earlier = testDate(year: 2026, month: 10, day: 2)
+        let openingMonth = MonthKey(year: 2026, month: 11)
+        let repository = makeRepository(now: earlier)
+        try await configureLedger(repository, starting: openingMonth)
+        let clock = OSAllocatedUnfairLock(initialState: earlier)
+        let model = AppModel(
+            repository: repository,
+            reminderScheduler: ReportAppModelReminderScheduler(),
+            now: { clock.withLock { $0 } }
+        )
+
+        await model.loadInitialSnapshot()
+        XCTAssertLessThan(model.currentMonth, model.settings.ledgerStartMonth)
+
+        let corrected = testDate(year: 2026, month: 11, day: 2)
+        clock.withLock { $0 = corrected }
+        await model.refreshAfterForegrounding()
+
+        XCTAssertEqual(model.currentMonth, openingMonth)
+        XCTAssertEqual(model.settings.ledgerStartMonth, openingMonth)
+        XCTAssertEqual(model.selectedReportMonth, openingMonth)
+        XCTAssertTrue(model.reportDraft(for: openingMonth).entries.isEmpty)
+        XCTAssertNil(model.errorMessage)
     }
 
     func testInitialLoadReconcilesZeroEntryPreviousMonthFromOneInstant() async throws {

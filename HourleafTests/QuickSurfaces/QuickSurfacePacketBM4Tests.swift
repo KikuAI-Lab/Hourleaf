@@ -150,8 +150,9 @@ final class QuickSurfacePacketBM4Tests: XCTestCase {
                 )
             )
         )
+        let inProjectionMonth = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-08-15T12:00:00Z"))
         XCTAssertEqual(
-            QuickSurfaceDisplayReducerV1.reduce(state: shown),
+            QuickSurfaceDisplayReducerV1.reduce(state: shown, asOf: inProjectionMonth),
             QuickSurfaceDisplayStateV1(
                 availability: .ready,
                 totals: .shown(

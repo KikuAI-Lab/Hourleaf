@@ -51,7 +51,7 @@ struct QuickEntryView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: usesCompactVerticalLayout ? 14 : 18) {
+                VStack(spacing: usesCompactVerticalLayout ? 12 : 18) {
                     if let state = previousReportBannerState { reportBanner(state) }
                     if shouldShowQuickSurfaceTimer {
                         QuickSurfaceTimerRow(manualDraftIsPristine: manualDraftIsPristine)
@@ -61,7 +61,7 @@ struct QuickEntryView: View {
                     monthSummary
                 }
                 .padding(.horizontal)
-                .padding(.vertical, usesCompactVerticalLayout ? 12 : 16)
+                .padding(.vertical, usesCompactVerticalLayout ? 8 : 16)
             }
             .background(Color(.systemBackground))
             .navigationBarTitleDisplayMode(.inline)
@@ -114,7 +114,7 @@ struct QuickEntryView: View {
             monthLabel
         )
 
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: usesCompactVerticalLayout ? 8 : 10) {
             HStack(spacing: 12) {
                 Image(systemName: state.symbolName)
                     .foregroundStyle(Color.accentColor)
@@ -142,7 +142,7 @@ struct QuickEntryView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
-        .padding(.bottom, 12)
+        .padding(.bottom, usesCompactVerticalLayout ? 8 : 12)
         .overlay(alignment: .bottom) { Divider() }
     }
 
@@ -190,7 +190,7 @@ struct QuickEntryView: View {
     }
 
     private var entryForm: some View {
-        VStack(spacing: usesCompactVerticalLayout ? 14 : 16) {
+        VStack(spacing: usesCompactVerticalLayout ? 10 : 16) {
             Picker("entry.type", selection: $kind) {
                 ForEach(EntryKind.allCases) { item in
                     Text(item.localizedName).tag(item)
@@ -206,7 +206,7 @@ struct QuickEntryView: View {
             TimeWheelPicker(
                 hours: $hours,
                 minutes: $minutes,
-                wheelHeight: usesCompactVerticalLayout ? 138 : 150,
+                wheelHeight: usesCompactVerticalLayout ? 128 : 150,
                 selectionFeedbackEnabled: timeSelectionFeedbackEnabled
             )
             Divider()

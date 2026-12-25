@@ -404,7 +404,10 @@ final class HourleafAppLauncher: ObservableObject {
         if isUITesting {
             var settings = model.settings
             settings.onboardingComplete = true
-            if arguments.contains("-ledgerStartsCurrentMonthUITest") {
+            if arguments.contains("-ledgerStartsNextMonthUITest") {
+                settings.ledgerStartMonth = model.currentMonth.advanced(by: 1, calendar: .hourleaf)
+                await model.saveSettings(settings)
+            } else if arguments.contains("-ledgerStartsCurrentMonthUITest") {
                 settings.ledgerStartMonth = model.currentMonth
                 await model.saveSettings(settings)
             } else if arguments.contains("-seedPaceUITest") {
@@ -534,11 +537,17 @@ final class HourleafAppLauncher: ObservableObject {
                         minutes: 0,
                         note: nil
                     )
-                    // The fixture adds a closed month after the initial empty-store load.
-                    model.selectedReportMonth = previous
                 }
             } else {
                 await model.saveSettings(settings)
+            }
+            // These fixtures add a closed month after the initial empty-store load.
+            // Match the selection that a subsequent launch of that ledger would make.
+            if arguments.contains("-seedReportCarryUITest")
+                || arguments.contains("-seedChangedReportUITest")
+                || arguments.contains("-seedUITestData")
+                || arguments.contains("-pastDateUITest") {
+                model.selectedReportMonth = model.currentMonth.advanced(by: -1, calendar: .hourleaf)
             }
             if arguments.contains("-seedBibleStudyUITest") {
                 let previous = model.currentMonth.advanced(by: -1, calendar: .hourleaf)

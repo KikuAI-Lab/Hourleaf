@@ -39,6 +39,8 @@
 "error.restore_in_progress" = "Hourleaf is restoring your data. Wait a moment, then try again.";
 "error.one_tap_unavailable" = "There is no saved entry to repeat.";
 "error.one_tap_changed" = "The latest entry changed. Check the updated button and try again.";
+"ledger.future.title" = "Check the date";
+"ledger.future.message" = "Your records start in %@. Check the date and time zone on your iPhone.";
 "startup.loading" = "Loading your hours…";
 "startup.failed.title" = "Your hours could not be opened";
 "startup.failed.message" = "Close Hourleaf and open it again.";

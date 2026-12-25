@@ -7,17 +7,22 @@ import XCTest
 final class LedgerMaintenanceTests: XCTestCase {
     func testEveryOrdinaryRepositoryAPIIsBlockedDuringLeaseAndResumesAfterRelease() async throws {
         let persistence = PersistenceController(inMemory: true, cloudSyncEnabled: false)
-        let repository = CoreDataLedgerRepository(persistence: persistence)
-        let settings = try await repository.loadSettings()
-        let lease = try await repository.acquireMaintenanceLease()
-        let reviewAt = Self.fixedDate(100)
-        let prepareAt = Self.fixedDate(101)
-        let confirmAt = Self.fixedDate(102)
-        let archiveAt = Self.fixedDate(103)
-        let reconcileDuringLeaseAt = Self.fixedDate(99)
-        let reconcileAfterLeaseAt = Self.fixedDate(104)
         let currentMonth = MonthKey(year: 2026, month: 8)
         let serviceYearStart = MonthKey(year: 2025, month: 9)
+        let now = currentMonth.date(calendar: .hourleaf)
+        let repository = CoreDataLedgerRepository(persistence: persistence, clock: { now })
+        let settings = AppSettings(
+            ledgerStartMonth: currentMonth,
+            baselineServiceYearStart: serviceYearStart
+        )
+        try await repository.saveSettings(settings)
+        let lease = try await repository.acquireMaintenanceLease()
+        let reviewAt = now.addingTimeInterval(100)
+        let prepareAt = now.addingTimeInterval(101)
+        let confirmAt = now.addingTimeInterval(102)
+        let archiveAt = now.addingTimeInterval(103)
+        let reconcileDuringLeaseAt = now.addingTimeInterval(99)
+        let reconcileAfterLeaseAt = now.addingTimeInterval(104)
         let reviewRequest = ReviewReportRequest(
             month: currentMonth,
             expectedCalculationFingerprint: "blocked-review",
@@ -46,12 +51,12 @@ final class LedgerMaintenanceTests: XCTestCase {
         await assertMaintenanceBlocked { try await repository.portableBackupRecords() }
         await assertMaintenanceBlocked { try await repository.fetchEntries() }
         await assertMaintenanceBlocked { try await repository.fetchAllEntries() }
-        await assertMaintenanceBlocked { try await repository.latestUndoCandidate(asOf: .now) }
+        await assertMaintenanceBlocked { try await repository.latestUndoCandidate(asOf: now) }
         await assertMaintenanceBlocked { try await repository.loadSettings() }
         await assertMaintenanceBlocked { try await repository.saveSettings(settings) }
         await assertMaintenanceBlocked {
             try await repository.savePolicy(ReportingPolicy(
-                effectiveMonth: MonthKey(Date(), calendar: .hourleaf),
+                effectiveMonth: currentMonth,
                 mode: .carry
             ))
         }
@@ -75,10 +80,11 @@ final class LedgerMaintenanceTests: XCTestCase {
                     operation: .create,
                     values: EntryMutationValues(
                         kind: .service,
-                        day: LocalDay(Date(), calendar: .hourleaf),
+                        day: LocalDay(now, calendar: .hourleaf),
                         minutes: 1,
                         note: nil
                     ),
+                    occurredAt: now,
                     source: .appQuickEntry
                 )
             )
@@ -327,10 +333,6 @@ final class LedgerMaintenanceTests: XCTestCase {
         } catch {
             XCTFail("Unexpected error: \(error)")
         }
-    }
-
-    private static func fixedDate(_ seconds: TimeInterval) -> Date {
-        Date(timeIntervalSinceReferenceDate: seconds)
     }
 
     private func makeTemporaryDirectory() throws -> URL {
