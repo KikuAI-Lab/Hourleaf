@@ -482,47 +482,19 @@ final class HourleafUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["No entries yet"].waitForExistence(timeout: 5))
     }
 
-    func testSavedToastDisappearsAndHistoryKeepsTheEntry() {
+    func testSavedToastDisappearsAndHistoryKeepsTheEntry() throws {
         let app = launchApp()
-        addEntry(in: app, hours: "1", minutes: "15")
-
-        let toast = app.descendants(matching: .any)["mutationToast"]
-        XCTAssertTrue(toast.waitForExistence(timeout: 5))
-        XCTAssertLessThanOrEqual(
-            toast.frame.maxY,
-            app.tabBars.firstMatch.frame.minY,
-            "The saved toast must remain above the tab bar."
-        )
-        XCTAssertLessThan(toast.frame.midX, app.frame.midX)
-        XCTAssertTrue(app.staticTexts["Saved"].exists)
-        XCTAssertFalse(app.buttons["undoMutationButton"].exists)
-        XCTAssertFalse(app.buttons["dismissUndoBannerButton"].exists)
-        XCTAssertTrue(toast.waitForNonExistence(timeout: 5))
-
-        app.tabBars.buttons["History"].tap()
-        XCTAssertTrue(firstHistoryEntry(in: app).waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["1 hr 15 min"].exists)
+        try verifySaveAndHistory(in: app)
     }
 
-    func testSavedToastRemainsReadableAtAccessibilityTextSize() {
+    func testSavedToastRemainsReadableAtAccessibilityTextSize() throws {
         let app = launchApp(
             additionalArguments: [
                 "-UIPreferredContentSizeCategoryName",
                 "UICTContentSizeCategoryAccessibilityXXXL"
             ]
         )
-        addEntry(in: app, hours: "1", minutes: "15")
-
-        let toast = app.descendants(matching: .any)["mutationToast"]
-        XCTAssertTrue(toast.waitForExistence(timeout: 5))
-        XCTAssertLessThanOrEqual(
-            toast.frame.maxY,
-            app.tabBars.firstMatch.frame.minY,
-            "The expanded saved toast must remain above the tab bar."
-        )
-        XCTAssertTrue(app.staticTexts["Saved"].exists)
-        XCTAssertFalse(app.buttons["undoMutationButton"].exists)
-        XCTAssertFalse(app.buttons["dismissUndoBannerButton"].exists)
+        try verifySaveAndHistory(in: app)
     }
 
     func testQuickEntryHasNoVisibleTitleOrRepeatAndShareOpensReportMonthChooser() {
@@ -1565,17 +1537,60 @@ final class HourleafUITests: XCTestCase {
         XCTAssertTrue(dismiss.waitForNonExistence(timeout: 5))
     }
 
+    // Capture one accessibility tree before waiting for the wheels to reset. The
+    // three-second confirmation can otherwise disappear between AX queries.
+    private func verifySaveAndHistory(in app: XCUIApplication) throws {
+        tapSaveEntry(in: app, hours: "1", minutes: "15")
+        let toast = app.descendants(matching: .any)["mutationToast"]
+        if !toast.exists {
+            XCTAssertTrue(toast.waitForExistence(timeout: 5))
+        }
+        let screen = try app.snapshot()
+        func elements(in node: any XCUIElementSnapshot) -> [any XCUIElementSnapshot] {
+            [node] + node.children.flatMap { elements(in: $0) }
+        }
+        let views = elements(in: screen)
+        let message = try XCTUnwrap(views.first { $0.identifier == "mutationToast" })
+        let bar = try XCTUnwrap(views.first { $0.elementType == .tabBar })
+        XCTAssertFalse(message.frame.isEmpty)
+        XCTAssertTrue(screen.frame.contains(message.frame))
+        XCTAssertLessThanOrEqual(message.frame.maxY, bar.frame.minY, "The saved toast must remain above the tab bar.")
+        XCTAssertLessThan(message.frame.midX, screen.frame.midX)
+        XCTAssertEqual(message.label, "Saved")
+        XCTAssertFalse(views.contains { $0.identifier == "undoMutationButton" })
+        XCTAssertFalse(views.contains { $0.identifier == "dismissUndoBannerButton" })
+        waitForEntryReset(in: app)
+        XCTAssertTrue(toast.waitForNonExistence(timeout: 5))
+
+        app.tabBars.buttons["History"].tap()
+        XCTAssertTrue(firstHistoryEntry(in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["1 hr 15 min"].exists)
+    }
+
     private func addEntry(in app: XCUIApplication, hours: String, minutes: String) {
+        tapSaveEntry(in: app, hours: hours, minutes: minutes)
+        waitForEntryReset(in: app)
+    }
+
+    private func tapSaveEntry(in app: XCUIApplication, hours: String, minutes: String) {
         let wheels = app.pickerWheels
         XCTAssertTrue(wheels.element(boundBy: 0).waitForExistence(timeout: 5))
         wheels.element(boundBy: 0).adjust(toPickerWheelValue: hours)
         wheels.element(boundBy: 1).adjust(toPickerWheelValue: minutes)
-        app.buttons["saveEntryButton"].tap()
-        // The form clears both wheels only after the entry has been persisted.
-        for index in 0...1 {
-            expectation(for: NSPredicate(format: "value == %@", "0"), evaluatedWith: wheels.element(boundBy: index))
+        let save = app.buttons["saveEntryButton"]
+        expectation(for: NSPredicate(format: "isEnabled == true AND isHittable == true"), evaluatedWith: save)
+        for (index, value) in [hours, minutes].enumerated() {
+            let wheel = wheels.element(boundBy: index)
+            expectation(for: NSPredicate(format: "value == %@", value), evaluatedWith: wheel)
         }
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 12)
+        save.tap()
+    }
+
+    private func waitForEntryReset(in app: XCUIApplication) {
+        // Query both wheels together. The form resets them only after the write.
+        let cleared = app.pickerWheels.matching(NSPredicate(format: "value == %@", "0"))
+        XCTAssertTrue(cleared.element(boundBy: 1).waitForExistence(timeout: 10))
     }
 
     private func scrollUntilVisible(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
