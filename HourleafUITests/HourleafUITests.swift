@@ -694,7 +694,7 @@ final class HourleafUITests: XCTestCase {
         let noteField = app.textFields["entryNoteField"]
         noteField.tap()
         noteField.typeText("Unsaved timer draft")
-        app.buttons["dismissEntryKeyboardButton"].tap()
+        dismissEntryKeyboard(beside: noteField, in: app)
 
         startAndStopQuickSurfaceTimer(in: app)
 
@@ -893,6 +893,8 @@ final class HourleafUITests: XCTestCase {
         let noteField = app.textFields["entryNoteField"]
         noteField.tap()
         noteField.typeText(draftNote)
+        expectation(for: NSPredicate(format: "value == %@", draftNote), evaluatedWith: noteField)
+        waitForExpectations(timeout: 8)
         XCTAssertEqual(noteField.value as? String, draftNote)
 
         app.tabBars.buttons["History"].tap()
@@ -941,14 +943,7 @@ final class HourleafUITests: XCTestCase {
         XCTAssertTrue(chooseRestore.waitForExistence(timeout: 5))
         chooseRestore.tap()
 
-        let restorePickerClose = app.buttons["Close"]
-        let restorePickerCancel = app.buttons["Cancel"]
-        if restorePickerClose.waitForExistence(timeout: 5) {
-            restorePickerClose.tap()
-        } else {
-            XCTAssertTrue(restorePickerCancel.waitForExistence(timeout: 5))
-            restorePickerCancel.tap()
-        }
+        dismissFilePicker(in: app)
         XCTAssertTrue(chooseRestore.waitForExistence(timeout: 5))
         XCTAssertFalse(app.alerts["Error"].exists)
 
@@ -959,14 +954,7 @@ final class HourleafUITests: XCTestCase {
         XCTAssertTrue(chooseImport.exists)
         chooseImport.tap()
 
-        let pickerClose = app.buttons["Close"]
-        let pickerCancel = app.buttons["Cancel"]
-        if pickerClose.waitForExistence(timeout: 5) {
-            pickerClose.tap()
-        } else {
-            XCTAssertTrue(pickerCancel.waitForExistence(timeout: 5))
-            pickerCancel.tap()
-        }
+        dismissFilePicker(in: app)
         XCTAssertTrue(chooseImport.waitForExistence(timeout: 5))
         XCTAssertFalse(app.alerts["Error"].exists)
     }
@@ -1065,6 +1053,14 @@ final class HourleafUITests: XCTestCase {
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         XCTAssertTrue(scrollUntilHittable(save, in: app))
         XCTAssertFalse(app.buttons["finishOnboardingButton"].exists)
+
+        let noteField = app.textFields["entryNoteField"]
+        XCTAssertTrue(scrollUntilHittable(noteField, in: app))
+        noteField.tap()
+        noteField.typeText("Test note")
+        dismissEntryKeyboard(beside: noteField, in: app)
+        XCTAssertEqual(noteField.value as? String, "Test note")
+        XCTAssertTrue(scrollUntilHittable(save, in: app))
     }
 
     func testDataManagementActionsRemainReachableAtAccessibilityXXXL() {
@@ -1552,12 +1548,34 @@ final class HourleafUITests: XCTestCase {
         return element.exists && app.frame.intersects(element.frame) && element.frame.height > 0
     }
 
+    private func dismissEntryKeyboard(beside noteField: XCUIElement, in app: XCUIApplication) {
+        let dismiss = app.buttons["dismissEntryKeyboardButton"]
+        XCTAssertTrue(dismiss.waitForExistence(timeout: 5))
+        XCTAssertTrue(dismiss.isHittable)
+        XCTAssertFalse(dismiss.frame.intersects(app.buttons["saveEntryButton"].frame))
+        XCTAssertFalse(dismiss.frame.intersects(noteField.frame))
+        dismiss.tap()
+        XCTAssertTrue(dismiss.waitForNonExistence(timeout: 5))
+    }
+
+    private func dismissFilePicker(in app: XCUIApplication) {
+        let dismiss = app.buttons.matching(NSPredicate(format: "label IN %@", ["Close", "Cancel"])).firstMatch
+        XCTAssertTrue(dismiss.waitForExistence(timeout: 12))
+        dismiss.tap()
+        XCTAssertTrue(dismiss.waitForNonExistence(timeout: 5))
+    }
+
     private func addEntry(in app: XCUIApplication, hours: String, minutes: String) {
         let wheels = app.pickerWheels
         XCTAssertTrue(wheels.element(boundBy: 0).waitForExistence(timeout: 5))
         wheels.element(boundBy: 0).adjust(toPickerWheelValue: hours)
         wheels.element(boundBy: 1).adjust(toPickerWheelValue: minutes)
         app.buttons["saveEntryButton"].tap()
+        // The form clears both wheels only after the entry has been persisted.
+        for index in 0...1 {
+            expectation(for: NSPredicate(format: "value == %@", "0"), evaluatedWith: wheels.element(boundBy: index))
+        }
+        waitForExpectations(timeout: 5)
     }
 
     private func scrollUntilVisible(_ element: XCUIElement, in app: XCUIApplication) -> Bool {

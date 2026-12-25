@@ -96,13 +96,6 @@ struct QuickEntryView: View {
                     .accessibilityValue(Text(AppDateText.month(reportMonth)))
                     .accessibilityIdentifier("shareReportButton")
                 }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("common.done") {
-                        noteFocused = false
-                    }
-                    .accessibilityIdentifier("dismissEntryKeyboardButton")
-                }
             }
         }
     }
@@ -211,11 +204,25 @@ struct QuickEntryView: View {
             )
             Divider()
 
-            TextField("entry.note_placeholder", text: $note, axis: .vertical)
-                .lineLimit(1...3)
-                .focused($noteFocused)
-                .accessibilityLabel(Text("entry.note_placeholder"))
-                .accessibilityIdentifier("entryNoteField")
+            HStack(spacing: 8) {
+                TextField("entry.note_placeholder", text: $note, axis: .vertical)
+                    .lineLimit(1...3)
+                    .focused($noteFocused)
+                    .accessibilityLabel(Text("entry.note_placeholder"))
+                    .accessibilityIdentifier("entryNoteField")
+
+                if noteFocused {
+                    Button {
+                        noteFocused = false
+                    } label: {
+                        Image(systemName: "keyboard.chevron.compact.down")
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel(Text("common.done"))
+                    .accessibilityIdentifier("dismissEntryKeyboardButton")
+                }
+            }
 
             Button(action: save) {
                 Group {
