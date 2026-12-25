@@ -26,6 +26,11 @@ struct QuickEntryView: View {
         model.currentMonth.advanced(by: -1, calendar: .hourleaf)
     }
 
+    // The latest closed month, or the first valid month on a new ledger.
+    private var reportMonth: MonthKey {
+        max(previousMonth, model.settings.ledgerStartMonth)
+    }
+
     private var previousReportBannerState: PreviousReportBannerState? {
         guard previousMonth >= model.settings.ledgerStartMonth else { return nil }
 
@@ -84,14 +89,11 @@ struct QuickEntryView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        // A report is normally submitted for the latest closed
-                        // month. If Hourleaf started this month, the month
-                        // chooser still opens on the earliest valid month.
-                        model.openReport(max(previousMonth, model.settings.ledgerStartMonth))
+                        model.openReport(reportMonth)
                     } label: {
-                        Image(systemName: "square.and.arrow.up")
+                        Text("quick.report")
                     }
-                    .accessibilityLabel(Text("quick.share_report"))
+                    .accessibilityValue(Text(AppDateText.month(reportMonth)))
                     .accessibilityIdentifier("shareReportButton")
                 }
                 ToolbarItemGroup(placement: .keyboard) {
@@ -264,18 +266,26 @@ struct QuickEntryView: View {
     private var monthSummary: some View {
         let month = MonthKey(date, calendar: .hourleaf)
         let report = model.report(for: month)
+        let isCurrentMonth = month == model.currentMonth
+        let serviceTitle: LocalizedStringKey = isCurrentMonth ? "quick.month_service" : "entry.kind.service"
+        let creditTitle: LocalizedStringKey = isCurrentMonth ? "quick.month_credit" : "entry.kind.credit"
         return VStack(spacing: usesCompactVerticalLayout ? 12 : 14) {
+            if !isCurrentMonth {
+                Text(AppDateText.month(month))
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+            }
             Group {
                 if dynamicTypeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 12) {
-                        summaryMetric("quick.month_service", minutes: report.rawServiceMinutes)
-                        summaryMetric("quick.month_credit", minutes: report.rawCreditMinutes)
+                        summaryMetric(serviceTitle, minutes: report.rawServiceMinutes)
+                        summaryMetric(creditTitle, minutes: report.rawCreditMinutes)
                     }
                 } else {
                     HStack {
-                        summaryMetric("quick.month_service", minutes: report.rawServiceMinutes)
+                        summaryMetric(serviceTitle, minutes: report.rawServiceMinutes)
                         Spacer()
-                        summaryMetric("quick.month_credit", minutes: report.rawCreditMinutes, trailing: true)
+                        summaryMetric(creditTitle, minutes: report.rawCreditMinutes, trailing: true)
                     }
                 }
             }

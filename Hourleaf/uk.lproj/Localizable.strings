@@ -12,7 +12,7 @@
 "quick.report_ready" = "Звіт за минулий місяць готовий";
 "quick.month_service" = "Служіння цього місяця";
 "quick.month_credit" = "Кредит цього місяця";
-"quick.share_report" = "Поділитися звітом";
+"quick.report" = "Звіт";
 "quick.bible_studies" = "Вивчення Біблії";
 "quick.bible_studies.decrease" = "Зменшити кількість вивчень";
 "quick.bible_studies.increase" = "Збільшити кількість вивчень";

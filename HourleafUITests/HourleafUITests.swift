@@ -329,6 +329,34 @@ final class HourleafUITests: XCTestCase {
         XCTAssertEqual(app.buttons["finishReportReviewButton"].label, "Готово, усе перевірено")
     }
 
+    func testBackdatedEntryShowsTheSelectedMonth() throws {
+        let app = launchApp(additionalArguments: [
+            "-AppleLocale", "en_US", "-seedUITestData",
+            "-hourleafTestNow", "2026-10-02T12:00:00Z"
+        ])
+        let report = app.buttons["shareReportButton"]
+        XCTAssertTrue(report.waitForExistence(timeout: 5))
+        XCTAssertEqual(report.label, "Report")
+        XCTAssertEqual(report.value as? String, "September 2026")
+        app.datePickers["entryDatePicker"].tap()
+        let back = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'previous month'")).firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.tap()
+        let date = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-09-15T12:00:00Z"))
+        let day = calendarDayButton(for: date, in: app)
+        XCTAssertTrue(day.waitForExistence(timeout: 5))
+        day.tap()
+        app.navigationBars.firstMatch.tap()
+        let month = app.staticTexts["September 2026"].firstMatch
+        XCTAssertTrue(month.waitForExistence(timeout: 5))
+        if !month.isHittable { app.swipeUp() }
+        XCTAssertTrue(month.isHittable)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Hourleaf-backdated"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
     func testPastDateCanBeRecorded() {
         let app = launchApp(additionalArguments: ["-pastDateUITest"])
         let pastDate = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
@@ -496,6 +524,8 @@ final class HourleafUITests: XCTestCase {
 
         let share = app.buttons["shareReportButton"]
         XCTAssertTrue(share.waitForExistence(timeout: 5))
+        XCTAssertEqual(share.label, "Report")
+        XCTAssertEqual(share.value as? String, "September 2026")
         share.tap()
 
         XCTAssertTrue(app.tabBars.buttons["Progress"].waitForExistence(timeout: 5))
