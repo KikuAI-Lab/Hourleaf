@@ -1,8 +1,26 @@
 # Hourleaf
 
-Hourleaf is an open-source, local-first ministry time ledger for iPhone and Apple
-Watch. It records service and credit time, follows service-year progress, and
-prepares monthly reports without an account or remote backend.
+Hourleaf is an open-source ministry time tracker for iPhone and Apple Watch.
+Record a visit on either device. At the end of the month, review service
+hours and credit time separately, then share the report if you choose. The
+ledger stays on your iPhone and works without an account.
+
+[Watch Hourleaf on iPhone](https://kikuai.dev/apps/watch/hourleaf/) ·
+[Try the monthly calculator](https://kikuai.dev/hourleaf/month/)
+
+## A sample month
+
+Two service entries of **1 h 45 min** and **2 h 30 min** add up to **4 h 15 min**.
+Add **50 min** of credit and the service total stays at **4 h 15 min**.
+
+Open the calculator and choose **Try example** to see both totals. It runs in
+the browser, clears the entries when you reload and never changes your iPhone
+ledger.
+
+[Українська](https://kikuai.dev/hourleaf/month/uk/) ·
+[Русский](https://kikuai.dev/hourleaf/month/ru/)
+
+## Get Hourleaf
 
 - App Store: **[Download Hourleaf](https://apps.apple.com/app/apple-store/id6801032003?pt=129302835&ct=github&mt=8)**
 - App Store name: **Hourleaf: Ministry Hours**
@@ -76,7 +94,7 @@ on the device so its disposable data cannot be mistaken for the real app:
 All variants keep data locally on the iPhone. TestFlight still requires an
 active Apple Developer Program membership. Personal Team provisioning is
 temporary, so the app must be rebuilt periodically. Its data lives in a
-separate app sandbox and will not automatically move into the future App Store
+separate app sandbox and will not automatically move into the App Store
 build.
 
 To move data to a later TestFlight or App Store build:
