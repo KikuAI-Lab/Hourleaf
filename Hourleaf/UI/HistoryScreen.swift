@@ -178,22 +178,28 @@ struct HistoryScreen: View {
             }
             .padding(.horizontal, 8)
 
-            let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
-            LazyVGrid(columns: columns, spacing: 4) {
-                ForEach(Array(HistoryCalendar.weekdaySymbols().enumerated()), id: \.offset) { _, symbol in
-                    Text(symbol)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, minHeight: 24)
-                        .accessibilityHidden(true)
-                }
-                ForEach(cells) { cell in
-                    if let day = cell.day {
-                        calendarDayButton(day, entryCount: entryCounts[day, default: 0])
-                    } else {
-                        Color.clear
-                            .frame(maxWidth: .infinity, minHeight: 44)
+            // Measure the whole month at once. A lazy grid can repeatedly resize its enclosing List row.
+            Grid(horizontalSpacing: 4, verticalSpacing: 4) {
+                GridRow {
+                    ForEach(Array(HistoryCalendar.weekdaySymbols().enumerated()), id: \.offset) { _, symbol in
+                        Text(symbol)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, minHeight: 24)
                             .accessibilityHidden(true)
+                    }
+                }
+                ForEach(Array(stride(from: 0, to: cells.count, by: 7)), id: \.self) { start in
+                    GridRow {
+                        ForEach(cells[start..<min(start + 7, cells.count)]) { cell in
+                            if let day = cell.day {
+                                calendarDayButton(day, entryCount: entryCounts[day, default: 0])
+                            } else {
+                                Color.clear
+                                    .frame(maxWidth: .infinity, minHeight: 44)
+                                    .accessibilityHidden(true)
+                            }
+                        }
                     }
                 }
             }

@@ -446,6 +446,40 @@ final class HourleafUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["1 hr 30 min"].waitForExistence(timeout: 5))
     }
 
+    func testHistoryCalendarSurvivesRepeatedModeChanges() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-uiTesting", "-AppleLanguages", "(uk)", "-AppleLocale", "uk_UA",
+            "-hourleaf.appearance", "dark", "-seedUITestData",
+            "-hourleafTestNow", "2026-10-02T12:00:00Z"
+        ]
+        app.launch()
+
+        let history = app.buttons["Історія"].firstMatch
+        XCTAssertTrue(history.waitForExistence(timeout: 8))
+        history.tap()
+        let picker = app.segmentedControls["historyViewModePicker"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+
+        for _ in 0..<2 {
+            picker.buttons["Календар"].tap()
+            let previous = app.buttons["historyCalendarPreviousMonthButton"]
+            XCTAssertTrue(previous.waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["historyCalendarDay_2026-10-31"].exists)
+            previous.tap()
+            let activeDay = app.buttons["historyCalendarDay_2026-09-15"]
+            XCTAssertTrue(activeDay.waitForExistence(timeout: 5))
+            XCTAssertEqual(activeDay.value as? String, "Записів: 2")
+            activeDay.tap()
+            XCTAssertTrue(activeDay.isSelected)
+            app.buttons["historyCalendarNextMonthButton"].tap()
+            XCTAssertTrue(app.buttons["historyCalendarDay_2026-10-01"].waitForExistence(timeout: 5))
+            picker.buttons["Список"].tap()
+            XCTAssertTrue(picker.buttons["Список"].isSelected)
+            XCTAssertEqual(app.state, .runningForeground)
+        }
+    }
+
     func testHistoryListCalendarDayFilterAndCreatedAtLabels() {
         let app = launchApp(
             additionalArguments: [
