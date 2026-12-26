@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 private struct PreviousReportSharePayload: Identifiable {
     let id = UUID()
@@ -7,6 +8,7 @@ private struct PreviousReportSharePayload: Identifiable {
 
 struct QuickEntryView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage(TimeSelectionFeedbackPreference.storageKey)
     private var timeSelectionFeedbackEnabled = TimeSelectionFeedbackPreference.defaultValue
@@ -62,6 +64,8 @@ struct QuickEntryView: View {
                 }
                 .padding(.horizontal)
                 .padding(.vertical, usesCompactVerticalLayout ? 8 : 16)
+                .frame(maxWidth: 600)
+                .frame(maxWidth: .infinity)
             }
             .background(Color(.systemBackground))
             .navigationBarTitleDisplayMode(.inline)
@@ -251,7 +255,8 @@ struct QuickEntryView: View {
             get: { min(max(date, range.lowerBound), range.upperBound) },
             set: { date = $0 }
         )
-        if dynamicTypeSize.isAccessibilitySize {
+        let narrowPad = horizontalSizeClass == .compact && UIDevice.current.userInterfaceIdiom == .pad
+        if dynamicTypeSize.isAccessibilitySize || narrowPad {
             VStack(alignment: .leading, spacing: 8) {
                 Text("entry.date").font(.headline)
                 DatePicker("entry.date", selection: selection, in: range, displayedComponents: .date)

@@ -29,6 +29,60 @@
               "${applicationName}, запиши кредит"
             ]
           }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}でクレジット時間を記録して",
+              "${applicationName}でクレジットの時間を保存して"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registra tiempo de crédito en ${applicationName}",
+              "Añade crédito en ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Erfasse eine Zeitgutschrift in ${applicationName}",
+              "Trage eine Gutschrift in ${applicationName} ein"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Enregistre du temps de crédit dans ${applicationName}",
+              "Ajoute du crédit dans ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registre horas de crédito no ${applicationName}",
+              "Adicione crédito no ${applicationName}"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에 인정 시간 기록해 줘",
+              "${applicationName}에서 인정 시간 추가해 줘"
+            ]
+          }
         }
       }
     },
@@ -58,6 +112,60 @@
             "values" : [
               "Запиши служіння у ${applicationName}",
               "${applicationName}, запиши служіння"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で奉仕時間を記録して",
+              "${applicationName}で奉仕の時間を保存して"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registra tiempo de predicación en ${applicationName}",
+              "Añade predicación en ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Erfasse Predigtdienst in ${applicationName}",
+              "Trage Predigtdienstzeit in ${applicationName} ein"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Enregistre du temps de prédication dans ${applicationName}",
+              "Ajoute de la prédication dans ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registre meu tempo de pregação no ${applicationName}",
+              "Adicione tempo de pregação no ${applicationName}"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에 봉사 시간 기록해 줘",
+              "${applicationName}에서 봉사 시간 추가해 줘"
             ]
           }
         }
@@ -91,6 +199,60 @@
               "Відкрити введення часу у ${applicationName}"
             ]
           }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で時間の追加画面を開いて",
+              "${applicationName}で時間を入力したい"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Abre Añadir tiempo en ${applicationName}",
+              "Abre el registro de tiempo en ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Öffne Zeit hinzufügen in ${applicationName}",
+              "Öffne die Zeiterfassung in ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Ouvre Ajouter du temps dans ${applicationName}",
+              "Ouvre la saisie du temps dans ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Abra Adicionar Tempo no ${applicationName}",
+              "Abra o formulário de tempo no ${applicationName}"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 시간 추가 열어 줘",
+              "${applicationName}에서 시간 입력 화면 보여 줘"
+            ]
+          }
         }
       }
     },
@@ -120,6 +282,60 @@
             "values" : [
               "Підготувати місячний звіт у ${applicationName}",
               "${applicationName}, підготуй місячний звіт"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で毎月の報告を準備して",
+              "${applicationName}で今月の報告を作って"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Prepara el informe mensual en ${applicationName}",
+              "Crea el informe del mes en ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Bereite den Monatsbericht in ${applicationName} vor",
+              "Erstelle den Monatsbericht mit ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Prépare le rapport mensuel dans ${applicationName}",
+              "Crée le rapport du mois dans ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Prepare o relatório mensal no ${applicationName}",
+              "Crie o relatório do mês no ${applicationName}"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 월간 보고서 준비해 줘",
+              "${applicationName}에서 이번 달 보고서 만들어 줘"
             ]
           }
         }

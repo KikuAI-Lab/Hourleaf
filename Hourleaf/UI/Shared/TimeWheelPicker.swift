@@ -32,6 +32,8 @@ struct TimeWheelPicker: View {
                 )
             }
         }
+        .frame(maxWidth: 520)
+        .frame(maxWidth: .infinity)
         .onAppear {
             selectionFeedback.prepare()
         }

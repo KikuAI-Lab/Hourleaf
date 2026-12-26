@@ -223,6 +223,76 @@ final class PersistenceAndAppModelTests: XCTestCase {
         }
     }
 
+    func testReportLanguageSelectionKeepsSentSnapshotsAndCreditLabelsThroughBackupRestore() async throws {
+        let now = fixedDate(year: 2026, month: 8, day: 3)
+        let month = MonthKey(year: 2026, month: 7)
+        let entryDate = fixedDate(year: 2026, month: 7, day: 12)
+        for language in [ReportLanguage.japanese, .spanish, .german, .french, .brazilianPortuguese, .korean] {
+            let repository = makeRepository(clock: { now })
+            try await configureLedgerStart(repository, month: month)
+            var settings = try await repository.loadSettings()
+            settings.reportLanguage = .english
+            settings.creditLabelEnglish = "Other hours"
+            settings.creditLabelRussian = "Другие часы"
+            settings.creditLabelUkrainian = "Інші години"
+            try await repository.saveSettings(settings)
+            let model = AppModel(repository: repository, reminderScheduler: TestReminderScheduler(), now: { now })
+            await model.loadInitialSnapshot()
+            let added = await model.addEntry(kind: .service, date: entryDate, hours: 2, minutes: 0, note: nil)
+            XCTAssertTrue(added)
+            let credited = await model.addEntry(kind: .credit, date: entryDate, hours: 1, minutes: 0, note: nil)
+            XCTAssertTrue(credited)
+
+            let original = model.reportDraft(for: month)
+            let first = await model.sendReportImmediately(original)
+            let firstSnapshot = try XCTUnwrap(first)
+            let sent = try XCTUnwrap(model.reportSnapshots.first { $0.id == firstSnapshot.id })
+            XCTAssertNotNil(sent.receipt.confirmedSentAt)
+            XCTAssertEqual(sent.receipt.text, "July 2026\nHours: 2\nOther hours: 1")
+            XCTAssertEqual(sent.reportLanguage, "en")
+
+            await model.updateReportLanguage(language)
+            XCTAssertEqual(model.settings.reportLanguage, language)
+            XCTAssertEqual(model.lifecycleState(for: month), .changed)
+            XCTAssertEqual(model.reportSnapshots.first { $0.id == sent.id }, sent)
+            let localized = model.reportDraft(for: month)
+            XCTAssertNotEqual(localized.text, original.text)
+            XCTAssertEqual(localized.calculationFingerprint, original.calculationFingerprint)
+            let correction = await model.sendReportImmediately(localized)
+            let corrected = try XCTUnwrap(correction)
+            XCTAssertEqual(corrected.reportLanguage, language.rawValue)
+            XCTAssertEqual(corrected.creditLabel, settings.creditLabel(for: language))
+            XCTAssertEqual(corrected.receipt.text, localized.text)
+            XCTAssertEqual(corrected.supersedesID, sent.id)
+
+            let records = try await repository.portableBackupRecords()
+            XCTAssertEqual(records.settings.reportLanguage, language.rawValue)
+            let encoded = try HourleafBackupCodec.encode(
+                content: HourleafBackupContentV1(exportedAt: 123, records: records)
+            )
+            let verified = try HourleafBackupCodec.decodeAndVerify(encoded.data).content.records
+            let destination = PersistenceController(inMemory: true, cloudSyncEnabled: false)
+            try RawBackupStore.insert(verified, into: destination.container.viewContext)
+            let restored = CoreDataLedgerRepository(persistence: destination, clock: { now })
+            let restoredRecords = try await restored.portableBackupRecords()
+            let encodedAgain = try HourleafBackupCodec.encode(
+                content: HourleafBackupContentV1(exportedAt: 123, records: restoredRecords)
+            )
+            XCTAssertEqual(encodedAgain.recordsDigest, encoded.recordsDigest)
+            let ledger = try await restored.ledgerSnapshot()
+            XCTAssertEqual(ledger.settings.reportLanguage, language)
+            XCTAssertEqual(ledger.settings.creditLabelEnglish, settings.creditLabelEnglish)
+            XCTAssertEqual(ledger.settings.creditLabelRussian, settings.creditLabelRussian)
+            XCTAssertEqual(ledger.settings.creditLabelUkrainian, settings.creditLabelUkrainian)
+            XCTAssertEqual(ledger.reportSnapshots.first { $0.id == sent.id }, sent)
+            let restoredCorrection = try XCTUnwrap(ledger.reportSnapshots.first { $0.id == corrected.id })
+            XCTAssertNotNil(restoredCorrection.receipt.confirmedSentAt)
+            XCTAssertEqual(restoredCorrection.reportLanguage, language.rawValue)
+            XCTAssertEqual(restoredCorrection.receipt.text, localized.text)
+            XCTAssertEqual(restoredCorrection.presentationFingerprint, localized.presentationFingerprint)
+        }
+    }
+
     func testPastEditMarksConfirmedReceiptChanged() async throws {
         let now = fixedDate(year: 2026, month: 8, day: 3)
         let month = MonthKey(year: 2026, month: 7)

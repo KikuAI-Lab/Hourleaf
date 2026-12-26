@@ -6,6 +6,35 @@ final class HourleafUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    func testNewReportLanguageRequiresConfirmationAndHonorsCancel() {
+        let app = launchApp()
+        app.tabBars.buttons["Settings"].tap()
+        let picker = app.descendants(matching: .any)["reportLanguagePicker"]
+        XCTAssertTrue(scrollUntilHittable(picker, in: app))
+        let warning = app.alerts["Change the report language?"]
+        func chooseJapanese() {
+            picker.tap()
+            let option = app.buttons["Japanese"].firstMatch
+            XCTAssertTrue(option.waitForExistence(timeout: 4))
+            option.tap()
+            XCTAssertTrue(warning.waitForExistence(timeout: 4))
+            let compatibility = warning.staticTexts.matching(
+                NSPredicate(format: "label CONTAINS %@", "local data or backups")
+            ).firstMatch
+            XCTAssertTrue(compatibility.exists)
+        }
+
+        chooseJapanese()
+        warning.buttons["Cancel"].tap()
+        XCTAssertTrue(warning.waitForNonExistence(timeout: 3))
+        XCTAssertEqual(picker.value as? String, "English")
+        chooseJapanese()
+        warning.buttons["Save"].tap()
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "Japanese"), object: picker)
+        wait(for: [changed], timeout: 5)
+        XCTAssertTrue(app.tabBars.buttons["Settings"].isSelected)
+    }
+
     func testQuickEntryAppearsInHistory() {
         let app = XCUIApplication()
         app.launchArguments = ["-uiTesting", "-AppleLanguages", "(en)"]

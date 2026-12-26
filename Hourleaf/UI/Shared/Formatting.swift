@@ -42,6 +42,12 @@ extension ReportLanguage {
         case .english: String(localized: "language.english")
         case .russian: String(localized: "language.russian")
         case .ukrainian: String(localized: "language.ukrainian")
+        case .japanese: String(localized: "language.japanese")
+        case .spanish: String(localized: "language.spanish")
+        case .german: String(localized: "language.german")
+        case .french: String(localized: "language.french")
+        case .brazilianPortuguese: String(localized: "language.brazilian_portuguese")
+        case .korean: String(localized: "language.korean")
         }
     }
 }

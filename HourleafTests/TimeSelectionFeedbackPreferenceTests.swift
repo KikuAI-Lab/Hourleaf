@@ -54,6 +54,36 @@ final class TimeSelectionFeedbackPreferenceTests: XCTestCase {
 
     func testSettingsCopyExistsInEverySupportedLanguage() throws {
         let expected: [String: [String: String]] = [
+            "es": [
+                "settings.time_selection_feedback": "Vibración suave",
+                "settings.time_selection_feedback_help":
+                    "Un toque suave al elegir horas, minutos o cursos bíblicos."
+            ],
+            "de": [
+                "settings.time_selection_feedback": "Leichte Vibration",
+                "settings.time_selection_feedback_help":
+                    "Ein leichtes Tippen beim Auswählen von Stunden, Minuten oder Bibelstudien."
+            ],
+            "fr": [
+                "settings.time_selection_feedback": "Vibration légère",
+                "settings.time_selection_feedback_help":
+                    "Une légère vibration quand vous choisissez les heures, les minutes ou le nombre de cours bibliques."
+            ],
+            "pt-BR": [
+                "settings.time_selection_feedback": "Vibração leve",
+                "settings.time_selection_feedback_help":
+                    "Uma leve vibração ao escolher horas, minutos ou estudos bíblicos."
+            ],
+            "ko": [
+                "settings.time_selection_feedback": "약한 진동",
+                "settings.time_selection_feedback_help":
+                    "시간, 분 또는 성서 연구 수를 선택할 때 가볍게 진동합니다."
+            ],
+            "ja": [
+                "settings.time_selection_feedback": "軽い振動",
+                "settings.time_selection_feedback_help":
+                    "時間、分、聖書レッスンの件数を選ぶと軽く振動します。"
+            ],
             "en": [
                 "settings.time_selection_feedback": "Light vibration",
                 "settings.time_selection_feedback_help":

@@ -95,12 +95,16 @@ struct ServiceYearArchiveView: View {
                 }
             }
             .padding()
+            .frame(maxWidth: 720, alignment: .leading)
+            .frame(maxWidth: .infinity)
         }
         .background(Color(.systemBackground))
         .navigationTitle("service_year.review.title")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             actionSection
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
         }
     }
 

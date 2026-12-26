@@ -708,7 +708,26 @@ final class AppIntentTests: XCTestCase {
         XCTAssertTrue(source.contains("reviewRequestToken = nil"))
     }
 
+    func testBrazilianPortugueseAndKoreanLocalizationResourcesResolveIndependently() throws {
+        let available = Bundle.main.localizations
+        for (locale, key, title) in [
+            ("pt-BR", "language.brazilian_portuguese", "Português (Brasil)"),
+            ("ko", "language.korean", "한국어")
+        ] {
+            XCTAssertEqual(Bundle.preferredLocalizations(from: available, forPreferences: [locale, "en"]).first, locale)
+            let path = try XCTUnwrap(Bundle.main.path(forResource: locale, ofType: "lproj"))
+            let localized = try XCTUnwrap(Bundle(path: path))
+            XCTAssertEqual(localized.localizedString(forKey: key, value: nil, table: nil), title)
+        }
+        XCTAssertFalse(available.contains("pt"))
+        XCTAssertFalse(available.contains("pt-PT"))
+    }
+
     func testSettingsGuideURLRoutesEnglishRussianAndUkrainian() {
+        for language in ["pt-BR", "pt-PT", "pt", "ko-KR"] {
+            let languageURL = HourleafGuideURL.make(anchor: "voice", preferredLanguage: language)
+            XCTAssertEqual(languageURL, HourleafGuideURL.make(anchor: "voice", preferredLanguage: "en"))
+        }
         XCTAssertEqual(
             HourleafGuideURL.make(anchor: "voice", preferredLanguage: "en").absoluteString,
             "https://kikuai.dev/hourleaf/guide/#voice"
@@ -728,6 +747,12 @@ final class AppIntentTests: XCTestCase {
             .deletingLastPathComponent()
             .deletingLastPathComponent()
         let expected = [
+            "es": ("Compartir Hourleaf", "Valorar Hourleaf"),
+            "de": ("Hourleaf teilen", "Hourleaf bewerten"),
+            "fr": ("Partager Hourleaf", "Évaluer Hourleaf"),
+            "pt-BR": ("Compartilhar Hourleaf", "Avaliar Hourleaf"),
+            "ko": ("Hourleaf 공유", "Hourleaf 평가"),
+            "ja": ("Hourleafを共有", "Hourleafを評価"),
             "en": ("Share Hourleaf", "Rate Hourleaf"),
             "ru": ("Поделиться Hourleaf", "Оценить Hourleaf"),
             "uk": ("Поділитися Hourleaf", "Оцінити Hourleaf")
@@ -761,6 +786,12 @@ final class AppIntentTests: XCTestCase {
             .deletingLastPathComponent()
             .deletingLastPathComponent()
         let expected = [
+            "es": ("Minutos", "¿Cuántos minutos?"),
+            "de": ("Minuten", "Wie viele Minuten?"),
+            "fr": ("Minutes", "Combien de minutes ?"),
+            "pt-BR": ("Minutos", "Quantos minutos?"),
+            "ko": ("분", "몇 분인가요?"),
+            "ja": ("分", "何分ですか？"),
             "en": ("Minutes", "How many minutes?"),
             "ru": ("Минуты", "Сколько минут?"),
             "uk": ("Хвилини", "Скільки хвилин?")
@@ -789,7 +820,7 @@ final class AppIntentTests: XCTestCase {
             .deletingLastPathComponent()
             .deletingLastPathComponent()
 
-        for language in ["en", "ru", "uk"] {
+        for language in ["en", "ru", "uk", "ja", "es", "de", "fr", "pt-BR", "ko"] {
             let url = root.appendingPathComponent(
                 "Hourleaf/\(language).lproj/Localizable.strings"
             )

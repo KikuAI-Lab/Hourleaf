@@ -56,6 +56,8 @@ struct HistoryScreen: View {
         .labelsHidden()
         .frame(minHeight: 44)
         .padding(.horizontal)
+        .frame(maxWidth: 600)
+        .padding(.horizontal)
         .padding(.vertical, 8)
         .accessibilityLabel(Text("history.view_mode"))
         .accessibilityIdentifier("historyViewModePicker")
@@ -95,6 +97,8 @@ struct HistoryScreen: View {
         List {
             Section {
                 calendarPanel
+                    .frame(maxWidth: 620)
+                    .frame(maxWidth: .infinity)
             }
             .listRowInsets(EdgeInsets())
             .listRowBackground(Color.clear)
@@ -371,6 +375,7 @@ private struct EntryEditorView: View {
                     in: lowerBound...max(lowerBound, model.currentDate),
                     displayedComponents: .date
                 )
+                .datePickerStyle(.compact)
                 .accessibilityIdentifier("editEntryDatePicker")
                 TimeWheelPicker(hours: $hours, minutes: $minutes)
                 TextField("entry.note_placeholder", text: $note, axis: .vertical)

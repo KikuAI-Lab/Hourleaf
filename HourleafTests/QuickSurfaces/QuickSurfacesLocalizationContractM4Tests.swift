@@ -4,7 +4,7 @@ import XCTest
 final class QuickSurfacesLocalizationContractM4Tests: XCTestCase {
     func testExtensionCatalogsHaveExactKeyAndPlaceholderParity() throws {
         let root = repositoryRoot
-        let localeDirectories = ["en.lproj", "ru.lproj", "uk.lproj"]
+        let localeDirectories = ["en.lproj", "ru.lproj", "uk.lproj", "ja.lproj", "es.lproj", "de.lproj", "fr.lproj", "pt-BR.lproj", "ko.lproj"]
         let catalogs = try localeDirectories.map { locale -> (String, [String: String]) in
             let url = root
                 .appendingPathComponent("HourleafQuickSurfaces")
@@ -36,7 +36,7 @@ final class QuickSurfacesLocalizationContractM4Tests: XCTestCase {
 
     func testExtensionCatalogsDoNotMentionPrivateStorageOrLedgerDetails() throws {
         let root = repositoryRoot
-        for locale in ["en.lproj", "ru.lproj", "uk.lproj"] {
+        for locale in ["en.lproj", "ru.lproj", "uk.lproj", "ja.lproj", "es.lproj", "de.lproj", "fr.lproj", "pt-BR.lproj", "ko.lproj"] {
             let url = root
                 .appendingPathComponent("HourleafQuickSurfaces")
                 .appendingPathComponent(locale)

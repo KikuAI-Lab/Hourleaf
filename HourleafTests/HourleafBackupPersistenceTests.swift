@@ -196,6 +196,31 @@ final class HourleafBackupPersistenceTests: XCTestCase {
         XCTAssertEqual(restoredRevision.minutes, 61)
     }
 
+    func testHistoricLanguagesAndLegacyReceiptsKeepTheirExactTextWhenRestored() async throws {
+        for language in ["en", "ru", "uk"] {
+            var records = RawBackupFixture.reportLifecycleRecords
+            records.settings.reportLanguage = language
+            let backup = try HourleafBackupCodec.encode(
+                content: HourleafBackupContentV1(exportedAt: 555.125, records: records)
+            )
+            let decoded = try HourleafBackupCodec.decodeAndVerify(backup.data).content.records
+            let store = PersistenceController(inMemory: true, cloudSyncEnabled: false)
+            try RawBackupStore.insert(decoded, into: store.container.viewContext)
+            let repository = CoreDataLedgerRepository(persistence: store)
+            let restored = try await repository.portableBackupRecords()
+            let canonical = try HourleafBackupCodec.encode(
+                content: HourleafBackupContentV1(exportedAt: 555.125, records: restored)
+            )
+            XCTAssertEqual(canonical.content.records, decoded)
+            XCTAssertEqual(canonical.content.records.settings.reportLanguage, language)
+            XCTAssertEqual(canonical.content.records.receipts, decoded.receipts)
+            let legacy = try XCTUnwrap(restored.receipts.first(where: \.legacyCalculationUnavailable))
+            XCTAssertNil(legacy.reportLanguage)
+            XCTAssertEqual(legacy.reportText, " Legacy report ")
+            XCTAssertTrue(restored.receipts.contains { $0.confirmedSentAt != nil && $0.reportLanguage == "en" })
+        }
+    }
+
     func testReportReadinessLifecycleBackupRoundTripsFrozenV1WithoutNormalization() async throws {
         let persistence = PersistenceController(inMemory: true, cloudSyncEnabled: false)
         let expected = RawBackupFixture.reportLifecycleRecords

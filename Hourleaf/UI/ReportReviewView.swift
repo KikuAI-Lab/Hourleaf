@@ -18,12 +18,16 @@ struct ReportReviewView: View {
                 entryList
             }
             .padding()
+            .frame(maxWidth: 720, alignment: .leading)
+            .frame(maxWidth: .infinity)
         }
         .background(Color(.systemBackground))
         .navigationTitle("report.review.title")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             finishButton
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
         }
     }
 
@@ -134,7 +138,7 @@ struct ReportReviewView: View {
                 .accessibilityAddTraits(.isHeader)
 
             if draft.entries.isEmpty {
-                Text("history.empty")
+                Text("history.empty.title")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {

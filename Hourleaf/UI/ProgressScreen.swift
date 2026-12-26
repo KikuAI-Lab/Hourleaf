@@ -95,6 +95,8 @@ struct ProgressScreen: View {
                     }
                 }
                 .padding()
+                .frame(maxWidth: 720, alignment: .leading)
+                .frame(maxWidth: .infinity)
             }
             .background(Color(.systemBackground))
             .navigationTitle("progress.title")

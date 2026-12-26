@@ -47,6 +47,60 @@ final class ServiceYearAndFormatterTests: XCTestCase {
         XCTAssertGreaterThan(result, GoalPolicy.regularPioneer.targetMinutes)
     }
 
+    func testReportLanguageCodesAndLegacyCreditLabelsStayStable() {
+        let settings = AppSettings(
+            reportLanguage: .english,
+            creditLabelEnglish: "English label",
+            creditLabelRussian: "Русский текст",
+            creditLabelUkrainian: "Український текст"
+        )
+        let existing: [(String, ReportLanguage, String)] = [
+            ("en", .english, "English label"),
+            ("ru", .russian, "Русский текст"),
+            ("uk", .ukrainian, "Український текст")
+        ]
+        for (raw, language, label) in existing {
+            XCTAssertEqual(ReportLanguage(rawValue: raw), language)
+            XCTAssertEqual(settings.creditLabel(for: language), label)
+            XCTAssertFalse(language.usesStandardCreditLabel)
+        }
+        XCTAssertNil(ReportLanguage(rawValue: "unknown"))
+        XCTAssertEqual(ReportLanguage(rawValue: "pt-BR"), .brazilianPortuguese)
+        XCTAssertEqual(ReportLanguage(rawValue: "ko"), .korean)
+        XCTAssertNil(ReportLanguage(rawValue: "pt"))
+        XCTAssertNil(ReportLanguage(rawValue: "pt-PT"))
+        XCTAssertEqual(ReportLanguage.allCases.map(\.rawValue), ["en", "ru", "uk", "ja", "es", "de", "fr", "pt-BR", "ko"])
+    }
+
+    func testExplicitReportLanguagesUseNativeMonthsAndIndependentCreditWording() {
+        let report = MonthlyReport(
+            month: MonthKey(year: 2026, month: 8),
+            rawServiceMinutes: 3_120,
+            rawCreditMinutes: 420,
+            serviceCarryIn: 0,
+            creditCarryIn: 0,
+            serviceHours: 52,
+            creditHours: 7,
+            serviceCarryOut: 0,
+            creditCarryOut: 0,
+            bibleStudyCount: 1
+        )
+        let samples: [(ReportLanguage, String)] = [
+            (.japanese, "2026年8月\n奉仕時間: 52\nクレジット時間: 7\n聖書レッスン: 1"),
+            (.spanish, "Agosto de 2026\nHoras: 52\nHoras de crédito: 7\nCursos bíblicos: 1"),
+            (.german, "August 2026\nStunden: 52\nZeitgutschrift: 7\nBibelstudien: 1"),
+            (.french, "Août 2026\nHeures: 52\nHeures de crédit: 7\nCours bibliques: 1"),
+            (.brazilianPortuguese, "Agosto de 2026\nHoras: 52\nHoras de crédito: 7\nEstudos bíblicos: 1"),
+            (.korean, "2026년 8월\n봉사 시간: 52\n인정 시간: 7\n성서 연구: 1")
+        ]
+        for (language, output) in samples {
+            let settings = AppSettings(reportLanguage: language, creditLabelEnglish: "My credit wording")
+            XCTAssertTrue(language.usesStandardCreditLabel)
+            XCTAssertEqual(ReportFormatter.format(report, settings: settings), output)
+            XCTAssertEqual(settings.creditLabelEnglish, "My credit wording")
+        }
+    }
+
     func testReportFormatterSupportsAllLanguagesAndOmitsZeroCredit() {
         let report = MonthlyReport(
             month: MonthKey(year: 2026, month: 7),

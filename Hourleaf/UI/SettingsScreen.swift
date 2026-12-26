@@ -38,6 +38,7 @@ struct SettingsScreen: View {
     @AppStorage(AppAppearance.storageKey) private var appearanceRawValue = AppAppearance.system.rawValue
     @AppStorage(TimeSelectionFeedbackPreference.storageKey)
     private var timeSelectionFeedbackEnabled = TimeSelectionFeedbackPreference.defaultValue
+    @State private var pendingReportLanguage: ReportLanguage?
     @State private var showAddReminder = false
     @State private var showQuickSurfaceResetConfirmation = false
 
@@ -62,21 +63,34 @@ struct SettingsScreen: View {
                     .pickerStyle(.menu)
                     .accessibilityIdentifier("appearancePicker")
 
-                    Toggle(
-                        "settings.time_selection_feedback",
-                        isOn: $timeSelectionFeedbackEnabled
-                    )
-                    .accessibilityHint(Text("settings.time_selection_feedback_help"))
-                    .accessibilityIdentifier("timeSelectionFeedbackToggle")
+                    if UIDevice.current.userInterfaceIdiom == .phone {
+                        Toggle(
+                            "settings.time_selection_feedback",
+                            isOn: $timeSelectionFeedbackEnabled
+                        )
+                        .accessibilityHint(Text("settings.time_selection_feedback_help"))
+                        .accessibilityIdentifier("timeSelectionFeedbackToggle")
+                    }
                 } header: {
                     Text("settings.appearance.title")
                 } footer: {
-                    Text("settings.time_selection_feedback_help")
+                    if UIDevice.current.userInterfaceIdiom == .phone {
+                        Text("settings.time_selection_feedback_help")
+                    }
                 }
 
                 Section("settings.reporting") {
                     Picker("settings.report_language", selection: reportLanguageBinding) {
                         ForEach(ReportLanguage.allCases) { Text($0.localizedName).tag($0) }
+                    }
+                    .pickerStyle(.menu)
+                    .accessibilityValue(Text(model.settings.reportLanguage.localizedName))
+                    .accessibilityIdentifier("reportLanguagePicker")
+
+                    if model.settings.reportLanguage.usesStandardCreditLabel {
+                        Text("settings.report_language.fixed_credit")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     }
 
                     Picker("settings.minutes_policy", selection: remainderModeBinding) {
@@ -181,13 +195,15 @@ struct SettingsScreen: View {
                 }
 
                 Section {
-                    guideLink(
-                        title: "settings.guides.watch.title",
-                        detail: "settings.guides.watch.detail",
-                        systemImage: "applewatch",
-                        anchor: "apple-watch",
-                        identifier: "watchGuideLink"
-                    )
+                    if UIDevice.current.userInterfaceIdiom == .phone {
+                        guideLink(
+                            title: "settings.guides.watch.title",
+                            detail: "settings.guides.watch.detail",
+                            systemImage: "applewatch",
+                            anchor: "apple-watch",
+                            identifier: "watchGuideLink"
+                        )
+                    }
                     guideLink(
                         title: "settings.guides.voice.title",
                         detail: "settings.guides.voice.detail",
@@ -196,7 +212,9 @@ struct SettingsScreen: View {
                         identifier: "voiceGuideLink"
                     )
                 } header: {
-                    Text("settings.guides.title")
+                    if UIDevice.current.userInterfaceIdiom == .phone {
+                        Text("settings.guides.title")
+                    }
                 } footer: {
                     Text("settings.guides.footer")
                         .accessibilityIdentifier("settingsGuidesFooter")
@@ -344,6 +362,21 @@ struct SettingsScreen: View {
                 AddReminderView()
                     .environmentObject(model)
             }
+            .alert(
+                "settings.report_language.confirm_title",
+                isPresented: Binding(
+                    get: { pendingReportLanguage != nil },
+                    set: { if !$0 { pendingReportLanguage = nil } }
+                ),
+                presenting: pendingReportLanguage
+            ) { language in
+                Button("common.cancel", role: .cancel) {}
+                Button("common.save") {
+                    Task { await model.updateReportLanguage(language) }
+                }
+            } message: { _ in
+                Text("settings.report_language.compatibility")
+            }
             .confirmationDialog(
                 "quick_surfaces.settings.reset.title",
                 isPresented: $showQuickSurfaceResetConfirmation,
@@ -424,7 +457,12 @@ struct SettingsScreen: View {
 
     private var reportLanguageBinding: Binding<ReportLanguage> {
         Binding(get: { model.settings.reportLanguage }, set: { value in
-            Task { await model.updateReportLanguage(value) }
+            guard value != model.settings.reportLanguage else { return }
+            if value.usesStandardCreditLabel {
+                pendingReportLanguage = value
+            } else {
+                Task { await model.updateReportLanguage(value) }
+            }
         })
     }
 

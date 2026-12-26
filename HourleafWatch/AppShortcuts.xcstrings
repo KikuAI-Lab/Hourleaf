@@ -5,14 +5,26 @@
       "localizations" : {
         "en" : { "stringSet" : { "state" : "translated", "values" : ["Record credit time in ${applicationName}", "${applicationName}, record credit time"] } },
         "ru" : { "stringSet" : { "state" : "translated", "values" : ["Запиши кредит в ${applicationName}", "${applicationName}, запиши кредит"] } },
-        "uk" : { "stringSet" : { "state" : "translated", "values" : ["Запиши кредит у ${applicationName}", "${applicationName}, запиши кредит"] } }
+        "uk" : { "stringSet" : { "state" : "translated", "values" : ["Запиши кредит у ${applicationName}", "${applicationName}, запиши кредит"] } },
+        "ja" : { "stringSet" : { "state" : "translated", "values" : ["${applicationName}でクレジット時間を記録して", "${applicationName}でクレジットの時間を保存して"] } },
+        "es" : { "stringSet" : { "state" : "translated", "values" : ["Registra tiempo de crédito en ${applicationName}", "Añade crédito en ${applicationName}"] } },
+        "de" : { "stringSet" : { "state" : "translated", "values" : ["Erfasse eine Zeitgutschrift in ${applicationName}", "Trage eine Gutschrift in ${applicationName} ein"] } },
+        "fr" : { "stringSet" : { "state" : "translated", "values" : ["Enregistre du temps de crédit dans ${applicationName}", "Ajoute du crédit dans ${applicationName}"] } },
+        "pt-BR" : { "stringSet" : { "state" : "translated", "values" : ["Registre horas de crédito no ${applicationName}", "Adicione crédito no ${applicationName}"] } },
+        "ko" : { "stringSet" : { "state" : "translated", "values" : ["${applicationName}에 인정 시간 기록해 줘", "${applicationName}에서 인정 시간 추가해 줘"] } }
       }
     },
     "Record service time in ${applicationName}" : {
       "localizations" : {
         "en" : { "stringSet" : { "state" : "translated", "values" : ["Record service time in ${applicationName}", "${applicationName}, record service time"] } },
         "ru" : { "stringSet" : { "state" : "translated", "values" : ["Запиши служение в ${applicationName}", "${applicationName}, запиши служение"] } },
-        "uk" : { "stringSet" : { "state" : "translated", "values" : ["Запиши служіння у ${applicationName}", "${applicationName}, запиши служіння"] } }
+        "uk" : { "stringSet" : { "state" : "translated", "values" : ["Запиши служіння у ${applicationName}", "${applicationName}, запиши служіння"] } },
+        "ja" : { "stringSet" : { "state" : "translated", "values" : ["${applicationName}で奉仕時間を記録して", "${applicationName}で奉仕の時間を保存して"] } },
+        "es" : { "stringSet" : { "state" : "translated", "values" : ["Registra tiempo de predicación en ${applicationName}", "Añade predicación en ${applicationName}"] } },
+        "de" : { "stringSet" : { "state" : "translated", "values" : ["Erfasse Predigtdienst in ${applicationName}", "Trage Predigtdienstzeit in ${applicationName} ein"] } },
+        "fr" : { "stringSet" : { "state" : "translated", "values" : ["Enregistre du temps de prédication dans ${applicationName}", "Ajoute de la prédication dans ${applicationName}"] } },
+        "pt-BR" : { "stringSet" : { "state" : "translated", "values" : ["Registre meu tempo de pregação no ${applicationName}", "Adicione tempo de pregação no ${applicationName}"] } },
+        "ko" : { "stringSet" : { "state" : "translated", "values" : ["${applicationName}에 봉사 시간 기록해 줘", "${applicationName}에서 봉사 시간 추가해 줘"] } }
       }
     }
   },

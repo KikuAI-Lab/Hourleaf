@@ -205,6 +205,7 @@ private struct QuickSurfaceTimerReviewView: View {
                         in: dayRange,
                         displayedComponents: .date
                     )
+                    .datePickerStyle(.compact)
                     .accessibilityIdentifier("timerReviewDayPicker")
                 }
 

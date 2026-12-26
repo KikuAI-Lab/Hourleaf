@@ -117,6 +117,12 @@ struct AppSettings: Equatable, Sendable {
         case .english: creditLabelEnglish
         case .russian: creditLabelRussian
         case .ukrainian: creditLabelUkrainian
+        case .japanese: "クレジット時間"
+        case .spanish: "Horas de crédito"
+        case .german: "Zeitgutschrift"
+        case .french: "Heures de crédit"
+        case .brazilianPortuguese: "Horas de crédito"
+        case .korean: "인정 시간"
         }
     }
 
@@ -302,6 +308,20 @@ enum ReportLanguage: String, CaseIterable, Identifiable, Sendable {
     case english = "en"
     case russian = "ru"
     case ukrainian = "uk"
+    case japanese = "ja"
+    case spanish = "es"
+    case german = "de"
+    case french = "fr"
+    case brazilianPortuguese = "pt-BR"
+    case korean = "ko"
+
+    // These languages have no editable credit field in the existing store.
+    var usesStandardCreditLabel: Bool {
+        switch self {
+        case .english, .russian, .ukrainian: false
+        case .japanese, .spanish, .german, .french, .brazilianPortuguese, .korean: true
+        }
+    }
 
     var id: String { rawValue }
 
