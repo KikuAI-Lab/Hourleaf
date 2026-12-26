@@ -826,7 +826,7 @@ final class HourleafUITests: XCTestCase {
 
         let notificationStatus = app.staticTexts["monthlyReportReminderStatus"]
         XCTAssertTrue(notificationStatus.waitForExistence(timeout: 5))
-        XCTAssertEqual(notificationStatus.label, "Notifications are off in iPhone Settings.")
+        XCTAssertEqual(notificationStatus.label, "Notifications are off in Settings.")
         let openSettingsButton = app.buttons["openMonthlyReminderSettingsButton"]
         XCTAssertTrue(scrollUntilVisible(openSettingsButton, in: app))
 
@@ -1141,7 +1141,7 @@ final class HourleafUITests: XCTestCase {
         )
 
         app.tabBars.buttons["Settings"].tap()
-        selectAppearance("Match iPhone", in: app)
+        selectAppearance("Match system", in: app)
         selectAppearance("Light", in: app)
         assertAppearancePickerValue("Light", in: app)
 
@@ -1176,7 +1176,7 @@ final class HourleafUITests: XCTestCase {
         XCTAssertTrue(app.buttons["createBackupButton"].waitForExistence(timeout: 5))
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        selectAppearance("Match iPhone", in: app)
+        selectAppearance("Match system", in: app)
     }
 
     func testCriticalControlsExposeLocalizedAccessibilityLabels() {
