@@ -327,6 +327,28 @@ struct ProgressScreen: View {
                 .accessibilityIdentifier("reportLifecycleState")
             reportExplanation
             reportBreakdown
+            if currentSnapshot == nil,
+               lifecycleState == .draft || lifecycleState == .ready,
+               let interface = Bundle.main.preferredLocalizations.first,
+               interface != draft.reportLanguage.rawValue {
+                Button {
+                    model.selectedTab = .settings
+                } label: {
+                    LabeledContent {
+                        Text(draft.reportLanguage.localizedName)
+                    } label: {
+                        Label("settings.report_language", systemImage: "gearshape")
+                    }
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .font(.subheadline)
+                .accessibilityLabel(Text("settings.report_language"))
+                .accessibilityValue(Text(draft.reportLanguage.localizedName))
+                .accessibilityHint(Text("tab.settings"))
+                .accessibilityIdentifier("reportLanguageSettingsButton")
+            }
             reportTextPreview
             reportAction
         }

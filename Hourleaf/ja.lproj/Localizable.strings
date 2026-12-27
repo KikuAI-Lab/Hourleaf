@@ -51,7 +51,7 @@
 "error.invalid_minutes" = "分は0〜59の範囲で入力してください。";
 "error.duration_too_large" = "1件に記録できる時間を超えています。";
 "error.note_too_long" = "メモは280文字未満にしてください。";
-"error.before_ledger_start" = "この日付はHourleafで記録を始めた日より前です。先に利用開始前の時間の設定を変更してください。";
+"error.before_ledger_start" = "この日付は、Hourleafで記録を開始した月より前です。記録を開始した月か、それ以降の日付を選んでください。";
 "error.notifications_denied" = "Hourleafの通知がオフになっています。デバイスの「設定」でオンにできます。";
 "error.entry_command_invalid" = "この記録にはその変更を加えられません。";
 "error.entry_not_found" = "この記録はもうありません。";

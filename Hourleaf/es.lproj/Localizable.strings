@@ -51,7 +51,7 @@
 "error.invalid_minutes" = "Los minutos deben estar entre 0 y 59.";
 "error.duration_too_large" = "La duración es excesiva para un solo registro.";
 "error.note_too_long" = "La nota debe tener menos de 280 caracteres.";
-"error.before_ledger_start" = "La fecha es anterior al saldo inicial de Hourleaf. Cambia primero el saldo inicial.";
+"error.before_ledger_start" = "La fecha es anterior al primer mes de registro en Hourleaf. Elige un día de ese mes o de uno posterior.";
 "error.notifications_denied" = "Las notificaciones de Hourleaf están desactivadas. Puedes activarlas en Ajustes.";
 "error.entry_command_invalid" = "Este cambio no es válido para el registro.";
 "error.entry_not_found" = "Este registro ya no está disponible.";

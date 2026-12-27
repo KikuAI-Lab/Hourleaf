@@ -227,7 +227,11 @@ final class PersistenceAndAppModelTests: XCTestCase {
         let now = fixedDate(year: 2026, month: 8, day: 3)
         let month = MonthKey(year: 2026, month: 7)
         let entryDate = fixedDate(year: 2026, month: 7, day: 12)
-        for language in [ReportLanguage.japanese, .spanish, .german, .french, .brazilianPortuguese, .korean] {
+        let languages: [ReportLanguage] = [
+            .japanese, .spanish, .german, .french, .brazilianPortuguese, .korean,
+            .italian, .dutch, .polish, .czech, .swedish, .turkish, .simplifiedChinese, .traditionalChinese
+        ]
+        for language in languages {
             let repository = makeRepository(clock: { now })
             try await configureLedgerStart(repository, month: month)
             var settings = try await repository.loadSettings()

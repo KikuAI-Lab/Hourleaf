@@ -51,7 +51,7 @@
 "error.invalid_minutes" = "Минуты должны быть от 0 до 59.";
 "error.duration_too_large" = "Слишком большое время для одной записи.";
 "error.note_too_long" = "Заметка должна быть короче 280 символов.";
-"error.before_ledger_start" = "Эта дата раньше начального баланса Hourleaf. Сначала измените начальный баланс.";
+"error.before_ledger_start" = "Дата раньше первого месяца учёта в Hourleaf. Выберите дату в первом месяце учёта или позже.";
 "error.notifications_denied" = "Уведомления для Hourleaf выключены. Их можно включить в настройках устройства.";
 "error.entry_command_invalid" = "Это изменение нельзя применить к этой записи.";
 "error.entry_not_found" = "Эта запись больше недоступна.";

@@ -69,7 +69,15 @@ final class ServiceYearAndFormatterTests: XCTestCase {
         XCTAssertEqual(ReportLanguage(rawValue: "ko"), .korean)
         XCTAssertNil(ReportLanguage(rawValue: "pt"))
         XCTAssertNil(ReportLanguage(rawValue: "pt-PT"))
-        XCTAssertEqual(ReportLanguage.allCases.map(\.rawValue), ["en", "ru", "uk", "ja", "es", "de", "fr", "pt-BR", "ko"])
+        XCTAssertEqual(
+            ReportLanguage.allCases.map(\.rawValue),
+            [
+                "en", "ru", "uk", "ja", "es", "de", "fr", "pt-BR", "ko",
+                "it", "nl", "pl", "cs", "sv", "tr", "zh-Hans", "zh-Hant"
+            ]
+        )
+        XCTAssertNil(ReportLanguage(rawValue: "zh"))
+        XCTAssertNotEqual(ReportLanguage.simplifiedChinese.localizedName, ReportLanguage.traditionalChinese.localizedName)
     }
 
     func testExplicitReportLanguagesUseNativeMonthsAndIndependentCreditWording() {
@@ -91,10 +99,21 @@ final class ServiceYearAndFormatterTests: XCTestCase {
             (.german, "August 2026\nStunden: 52\nZeitgutschrift: 7\nBibelstudien: 1"),
             (.french, "Août 2026\nHeures: 52\nHeures de crédit: 7\nCours bibliques: 1"),
             (.brazilianPortuguese, "Agosto de 2026\nHoras: 52\nHoras de crédito: 7\nEstudos bíblicos: 1"),
-            (.korean, "2026년 8월\n봉사 시간: 52\n인정 시간: 7\n성서 연구: 1")
+            (.korean, "2026년 8월\n봉사 시간: 52\n인정 시간: 7\n성서 연구: 1"),
+            (.italian, "Agosto 2026\nOre di servizio: 52\nOre accreditate: 7\nStudi biblici: 1"),
+            (.dutch, "Augustus 2026\nVelddiensturen: 52\nToegekende uren: 7\nBijbelstudies: 1"),
+            (.polish, "Sierpień 2026\nGodziny służby: 52\nZaliczone godziny: 7\nStudia biblijne: 1"),
+            (.czech, "Srpen 2026\nHodiny služby: 52\nHodiny k zápočtu: 7\nBiblická studia: 1"),
+            (.swedish, "Augusti 2026\nTjänstetimmar: 52\nTillgodoräknad tid: 7\nBibelstudier: 1"),
+            (.turkish, "Ağustos 2026\nTarla hizmeti saatleri: 52\nAyrıca sayılan süre: 7\nKutsal Kitap tetkikleri: 1"),
+            (.simplifiedChinese, "2026年8月\n传道时数：52\n另计时数：7\n圣经课程：1"),
+            (.traditionalChinese, "2026年8月\n傳道時數：52\n另計時數：7\n聖經課程：1")
         ]
         for (language, output) in samples {
             let settings = AppSettings(reportLanguage: language, creditLabelEnglish: "My credit wording")
+            XCTAssertEqual(ReportLanguage(rawValue: language.rawValue), language)
+            XCTAssertFalse(language.localizedName.isEmpty)
+            XCTAssertNotEqual(language.localizedName, language.rawValue)
             XCTAssertTrue(language.usesStandardCreditLabel)
             XCTAssertEqual(ReportFormatter.format(report, settings: settings), output)
             XCTAssertEqual(settings.creditLabelEnglish, "My credit wording")

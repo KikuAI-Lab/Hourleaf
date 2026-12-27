@@ -2,9 +2,13 @@ import Foundation
 import XCTest
 
 final class QuickSurfacesLocalizationContractM4Tests: XCTestCase {
+    private let localeDirectories = [
+        "en.lproj", "ru.lproj", "uk.lproj", "ja.lproj", "es.lproj", "de.lproj", "fr.lproj", "pt-BR.lproj", "ko.lproj",
+        "it.lproj", "nl.lproj", "pl.lproj", "cs.lproj", "sv.lproj", "tr.lproj", "zh-Hans.lproj", "zh-Hant.lproj"
+    ]
+
     func testExtensionCatalogsHaveExactKeyAndPlaceholderParity() throws {
         let root = repositoryRoot
-        let localeDirectories = ["en.lproj", "ru.lproj", "uk.lproj", "ja.lproj", "es.lproj", "de.lproj", "fr.lproj", "pt-BR.lproj", "ko.lproj"]
         let catalogs = try localeDirectories.map { locale -> (String, [String: String]) in
             let url = root
                 .appendingPathComponent("HourleafQuickSurfaces")
@@ -18,6 +22,7 @@ final class QuickSurfacesLocalizationContractM4Tests: XCTestCase {
             return
         }
 
+        XCTAssertFalse(english.isEmpty)
         for (locale, catalog) in catalogs {
             XCTAssertEqual(
                 Set(catalog.keys),
@@ -36,7 +41,7 @@ final class QuickSurfacesLocalizationContractM4Tests: XCTestCase {
 
     func testExtensionCatalogsDoNotMentionPrivateStorageOrLedgerDetails() throws {
         let root = repositoryRoot
-        for locale in ["en.lproj", "ru.lproj", "uk.lproj", "ja.lproj", "es.lproj", "de.lproj", "fr.lproj", "pt-BR.lproj", "ko.lproj"] {
+        for locale in localeDirectories {
             let url = root
                 .appendingPathComponent("HourleafQuickSurfaces")
                 .appendingPathComponent(locale)

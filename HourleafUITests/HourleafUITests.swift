@@ -8,7 +8,9 @@ final class HourleafUITests: XCTestCase {
 
     func testNewReportLanguageRequiresConfirmationAndHonorsCancel() {
         let app = launchApp()
-        app.tabBars.buttons["Settings"].tap()
+        let settings = app.buttons["gearshape.fill"].firstMatch
+        XCTAssertEqual(settings.label, "Settings")
+        settings.tap()
         let picker = app.descendants(matching: .any)["reportLanguagePicker"]
         XCTAssertTrue(scrollUntilHittable(picker, in: app))
         let warning = app.alerts["Change the report language?"]
@@ -32,7 +34,7 @@ final class HourleafUITests: XCTestCase {
         warning.buttons["Save"].tap()
         let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "Japanese"), object: picker)
         wait(for: [changed], timeout: 5)
-        XCTAssertTrue(app.tabBars.buttons["Settings"].isSelected)
+        XCTAssertTrue(settings.isSelected)
     }
 
     func testQuickEntryAppearsInHistory() {
@@ -143,6 +145,46 @@ final class HourleafUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["serviceYearPaceText"].exists)
     }
 
+    func testReportLanguageShortcutPreservesChoiceUntilConfirmed() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-uiTesting", "-seedUITestData", "-hourleafTestNow", "2026-12-12T12:00:00Z",
+            "-AppleLanguages", "(it)", "-AppleLocale", "it_IT"
+        ]
+        app.launch()
+        let banner = app.buttons["previousReportBanner"]
+        XCTAssertTrue(banner.waitForExistence(timeout: 10))
+        banner.tap()
+
+        let link = app.buttons["reportLanguageSettingsButton"]
+        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        XCTAssertTrue(scrollUntilHittable(link, in: app))
+        XCTAssertEqual(link.label, "Lingua del rapporto")
+        XCTAssertEqual(link.value as? String, "Inglese")
+        link.tap()
+        let picker = app.descendants(matching: .any)["reportLanguagePicker"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        XCTAssertTrue(scrollUntilHittable(picker, in: app))
+        XCTAssertEqual(picker.value as? String, "Inglese")
+        picker.tap()
+        let italian = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "italiano")).firstMatch
+        XCTAssertTrue(italian.waitForExistence(timeout: 6))
+        italian.tap()
+        let warning = app.alerts["Cambiare la lingua del rapporto?"]
+        XCTAssertTrue(warning.waitForExistence(timeout: 5))
+        warning.buttons["Salva"].tap()
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value ==[c] %@", "italiano"), object: picker)
+        wait(for: [changed], timeout: 5)
+        let progress = app.buttons["chart.bar.fill"].firstMatch
+        XCTAssertEqual(progress.label, "Progressi")
+        progress.tap()
+        let preview = app.staticTexts["reportPreview"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        XCTAssertTrue(preview.label.contains("Ore di servizio: 52"))
+        XCTAssertTrue(preview.label.contains("Ore accreditate: 7"))
+        XCTAssertFalse(link.exists)
+    }
+
     func testPreviousMonthZeroEntryBannerOpensExactMonth() {
         let app = launchApp(
             additionalArguments: [
@@ -162,6 +204,7 @@ final class HourleafUITests: XCTestCase {
         XCTAssertEqual(month.label, "September 2026")
         XCTAssertEqual(app.staticTexts["reportLifecycleState"].label, "Ready to send")
         XCTAssertTrue(app.staticTexts["reportPreview"].label.contains("Hours: 0"))
+        XCTAssertFalse(app.buttons["reportLanguageSettingsButton"].exists)
     }
 
     func testClosingShareMenuStillRequiresExplicitMarkAsSent() {
@@ -1416,7 +1459,7 @@ final class HourleafUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-uiTesting", "-AppleLanguages", "(en)"] + additionalArguments
         app.launch()
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.otherElements["appReady"].firstMatch.waitForExistence(timeout: 8))
         return app
     }
 

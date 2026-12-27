@@ -51,7 +51,7 @@
 "error.invalid_minutes" = "Les minutes doivent être comprises entre 0 et 59.";
 "error.duration_too_large" = "Cette durée est trop longue pour une seule saisie.";
 "error.note_too_long" = "La note doit faire moins de 280 caractères.";
-"error.before_ledger_start" = "Cette date précède le solde initial d’Hourleaf. Modifiez d’abord ce solde.";
+"error.before_ledger_start" = "Cette date précède le premier mois de suivi dans Hourleaf. Choisissez un jour de ce mois ou d’un mois ultérieur.";
 "error.notifications_denied" = "Les notifications d’Hourleaf sont désactivées. Vous pouvez les activer dans Réglages.";
 "error.entry_command_invalid" = "Cette modification ne s’applique pas à cette saisie.";
 "error.entry_not_found" = "Cette saisie n’est plus disponible.";

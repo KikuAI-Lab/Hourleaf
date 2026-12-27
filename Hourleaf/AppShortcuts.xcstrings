@@ -83,6 +83,78 @@
               "${applicationName}에서 인정 시간 추가해 줘"
             ]
           }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registra le ore accreditate in ${applicationName}",
+              "${applicationName}, registra le ore accreditate"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registreer toegekende uren in ${applicationName}",
+              "${applicationName}, registreer toegekende uren"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zapisz zaliczone godziny w ${applicationName}",
+              "${applicationName}, zapisz zaliczone godziny"
+            ]
+          }
+        },
+        "cs" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zapiš čas k zápočtu v aplikaci ${applicationName}",
+              "${applicationName}, zapiš čas k zápočtu"
+            ]
+          }
+        },
+        "sv" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registrera tillgodoräknad tid i ${applicationName}",
+              "${applicationName}, registrera tillgodoräknad tid"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ile ayrıca sayılan süreyi kaydet",
+              "${applicationName}, ayrıca sayılan süremi kaydet"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用 ${applicationName} 记录另计时数",
+              "${applicationName}，记录另计时数"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 記錄另計時數",
+              "${applicationName}，記錄另計時數"
+            ]
+          }
         }
       }
     },
@@ -166,6 +238,78 @@
             "values" : [
               "${applicationName}에 봉사 시간 기록해 줘",
               "${applicationName}에서 봉사 시간 추가해 줘"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registra il tempo di servizio in ${applicationName}",
+              "${applicationName}, registra il tempo di servizio"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registreer velddiensttijd in ${applicationName}",
+              "${applicationName}, registreer velddiensttijd"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zapisz czas służby w ${applicationName}",
+              "${applicationName}, zapisz czas służby"
+            ]
+          }
+        },
+        "cs" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zapiš čas ve službě v aplikaci ${applicationName}",
+              "${applicationName}, zapiš čas ve službě"
+            ]
+          }
+        },
+        "sv" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registrera tjänstetid i ${applicationName}",
+              "${applicationName}, registrera tjänstetid"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ile tarla hizmeti süresi kaydet",
+              "${applicationName}, tarla hizmetimi kaydet"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用 ${applicationName} 记录传道时间",
+              "${applicationName}，记录传道时间"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 記錄傳道時數",
+              "${applicationName}，記錄傳道時數"
             ]
           }
         }
@@ -253,6 +397,78 @@
               "${applicationName}에서 시간 입력 화면 보여 줘"
             ]
           }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Apri Aggiungi tempo in ${applicationName}",
+              "Apri il modulo per registrare il tempo in ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Open ‘Voeg tijd toe’ in ${applicationName}",
+              "Open de tijdregistratie in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Otwórz formularz Dodaj czas w ${applicationName}",
+              "Otwórz formularz wpisywania czasu w ${applicationName}"
+            ]
+          }
+        },
+        "cs" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Otevři v aplikaci ${applicationName} formulář Přidat čas",
+              "Otevři zadávání času v aplikaci ${applicationName}"
+            ]
+          }
+        },
+        "sv" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Öppna Lägg till tid i ${applicationName}",
+              "Öppna tidsregistreringen i ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} içinde “Süre ekle”yi aç",
+              "${applicationName} ile süre girişini aç"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "打开 ${applicationName} 的添加时间页面",
+              "用 ${applicationName} 打开时间录入页面"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "打開 ${applicationName} 的「新增時間」",
+              "在 ${applicationName} 打開時間輸入畫面"
+            ]
+          }
         }
       }
     },
@@ -336,6 +552,78 @@
             "values" : [
               "${applicationName}에서 월간 보고서 준비해 줘",
               "${applicationName}에서 이번 달 보고서 만들어 줘"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Prepara il rapporto mensile in ${applicationName}",
+              "${applicationName}, prepara il rapporto mensile"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Bereid mijn maandbericht voor in ${applicationName}",
+              "${applicationName}, bereid mijn maandbericht voor"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Przygotuj sprawozdanie miesięczne w ${applicationName}",
+              "${applicationName}, przygotuj sprawozdanie miesięczne"
+            ]
+          }
+        },
+        "cs" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Připrav měsíční zprávu v aplikaci ${applicationName}",
+              "${applicationName}, připrav měsíční zprávu"
+            ]
+          }
+        },
+        "sv" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Förbered månadsrapporten i ${applicationName}",
+              "${applicationName}, förbered månadsrapporten"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ile aylık raporu hazırla",
+              "${applicationName}, aylık raporumu hazırla"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用 ${applicationName} 准备月报",
+              "${applicationName}，准备月报"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 準備月報告",
+              "${applicationName}，準備月報告"
             ]
           }
         }

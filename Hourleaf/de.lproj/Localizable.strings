@@ -51,7 +51,7 @@
 "error.invalid_minutes" = "Die Minuten müssen zwischen 0 und 59 liegen.";
 "error.duration_too_large" = "Die Dauer ist zu lang für einen einzigen Eintrag.";
 "error.note_too_long" = "Die Notiz muss kürzer als 280 Zeichen sein.";
-"error.before_ledger_start" = "Dieses Datum liegt vor deinem Anfangsbestand in Hourleaf. Ändere zuerst den Anfangsbestand.";
+"error.before_ledger_start" = "Dieses Datum liegt vor dem ersten in Hourleaf erfassten Monat. Wähle einen Tag in diesem oder einem späteren Monat.";
 "error.notifications_denied" = "Mitteilungen für Hourleaf sind deaktiviert. Du kannst sie in den Einstellungen aktivieren.";
 "error.entry_command_invalid" = "Diese Änderung ist für den Eintrag nicht zulässig.";
 "error.entry_not_found" = "Dieser Eintrag ist nicht mehr verfügbar.";

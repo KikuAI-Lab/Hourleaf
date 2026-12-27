@@ -3,15 +3,16 @@ import Foundation
 enum ReportFormatter {
     static func format(_ report: MonthlyReport, settings: AppSettings) -> String {
         let language = settings.reportLanguage
+        let separator = language == .simplifiedChinese || language == .traditionalChinese ? "：" : ": "
         var lines = [
             monthTitle(report.month, language: language),
-            "\(hoursLabel(language)): \(report.serviceHours)"
+            "\(hoursLabel(language))\(separator)\(report.serviceHours)"
         ]
         if report.creditHours > 0 {
-            lines.append("\(settings.creditLabel(for: language)): \(report.creditHours)")
+            lines.append("\(settings.creditLabel(for: language))\(separator)\(report.creditHours)")
         }
         if report.bibleStudyCount > 0 {
-            lines.append("\(bibleStudiesLabel(language)): \(report.bibleStudyCount)")
+            lines.append("\(bibleStudiesLabel(language))\(separator)\(report.bibleStudyCount)")
         }
         return lines.joined(separator: "\n")
     }
@@ -22,7 +23,7 @@ enum ReportFormatter {
         formatter.locale = locale
         formatter.calendar = Calendar(identifier: .gregorian)
         switch language {
-        case .japanese: formatter.dateFormat = "yyyy年M月"
+        case .japanese, .simplifiedChinese, .traditionalChinese: formatter.dateFormat = "yyyy年M月"
         case .spanish, .brazilianPortuguese: formatter.dateFormat = "LLLL 'de' yyyy"
         case .korean: formatter.dateFormat = "yyyy년 M월"
         default: formatter.dateFormat = "LLLL yyyy"
@@ -43,6 +44,14 @@ enum ReportFormatter {
         case .french: "Heures"
         case .brazilianPortuguese: "Horas"
         case .korean: "봉사 시간"
+        case .italian: "Ore di servizio"
+        case .dutch: "Velddiensturen"
+        case .polish: "Godziny służby"
+        case .czech: "Hodiny služby"
+        case .swedish: "Tjänstetimmar"
+        case .turkish: "Tarla hizmeti saatleri"
+        case .simplifiedChinese: "传道时数"
+        case .traditionalChinese: "傳道時數"
         }
     }
 
@@ -57,6 +66,14 @@ enum ReportFormatter {
         case .french: "Cours bibliques"
         case .brazilianPortuguese: "Estudos bíblicos"
         case .korean: "성서 연구"
+        case .italian: "Studi biblici"
+        case .dutch: "Bijbelstudies"
+        case .polish: "Studia biblijne"
+        case .czech: "Biblická studia"
+        case .swedish: "Bibelstudier"
+        case .turkish: "Kutsal Kitap tetkikleri"
+        case .simplifiedChinese: "圣经课程"
+        case .traditionalChinese: "聖經課程"
         }
     }
 
@@ -71,6 +88,14 @@ enum ReportFormatter {
         case .french: "fr_FR"
         case .brazilianPortuguese: "pt_BR"
         case .korean: "ko_KR"
+        case .italian: "it_IT"
+        case .dutch: "nl_NL"
+        case .polish: "pl_PL"
+        case .czech: "cs_CZ"
+        case .swedish: "sv_SE"
+        case .turkish: "tr_TR"
+        case .simplifiedChinese: "zh_Hans_CN"
+        case .traditionalChinese: "zh_Hant_TW"
         }
     }
 }

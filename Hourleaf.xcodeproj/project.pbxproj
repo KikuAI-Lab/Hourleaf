@@ -254,7 +254,7 @@
 			buildConfigurationList = A10000000000000000000073 /* Build configuration list for PBXProject "Hourleaf" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
-			knownRegions = (en, Base, ru, uk, ja, es, de, fr, "pt-BR", ko);
+			knownRegions = (en, Base, ru, uk, ja, es, de, fr, "pt-BR", ko, it, nl, pl, cs, sv, tr, "zh-Hans", "zh-Hant");
 			mainGroup = A10000000000000000000002;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;

@@ -11,7 +11,15 @@
         "de" : { "stringSet" : { "state" : "translated", "values" : ["Erfasse eine Zeitgutschrift in ${applicationName}", "Trage eine Gutschrift in ${applicationName} ein"] } },
         "fr" : { "stringSet" : { "state" : "translated", "values" : ["Enregistre du temps de crédit dans ${applicationName}", "Ajoute du crédit dans ${applicationName}"] } },
         "pt-BR" : { "stringSet" : { "state" : "translated", "values" : ["Registre horas de crédito no ${applicationName}", "Adicione crédito no ${applicationName}"] } },
-        "ko" : { "stringSet" : { "state" : "translated", "values" : ["${applicationName}에 인정 시간 기록해 줘", "${applicationName}에서 인정 시간 추가해 줘"] } }
+        "ko" : { "stringSet" : { "state" : "translated", "values" : ["${applicationName}에 인정 시간 기록해 줘", "${applicationName}에서 인정 시간 추가해 줘"] } },
+        "it" : { "stringSet" : { "state" : "translated", "values" : ["Registra le ore accreditate in ${applicationName}", "${applicationName}, registra le ore accreditate"] } },
+        "nl" : { "stringSet" : { "state" : "translated", "values" : ["Registreer toegekende uren in ${applicationName}", "${applicationName}, registreer toegekende uren"] } },
+        "pl" : { "stringSet" : { "state" : "translated", "values" : ["Zapisz zaliczone godziny w ${applicationName}", "${applicationName}, zapisz zaliczone godziny"] } },
+        "cs" : { "stringSet" : { "state" : "translated", "values" : ["Zapiš čas k zápočtu v aplikaci ${applicationName}", "${applicationName}, zapiš čas k zápočtu"] } },
+        "sv" : { "stringSet" : { "state" : "translated", "values" : ["Registrera tillgodoräknad tid i ${applicationName}", "${applicationName}, registrera tillgodoräknad tid"] } },
+        "tr" : { "stringSet" : { "state" : "translated", "values" : ["${applicationName} ile ayrıca sayılan süreyi kaydet", "${applicationName}, ayrıca sayılan süremi kaydet"] } },
+        "zh-Hans" : { "stringSet" : { "state" : "translated", "values" : ["用 ${applicationName} 记录另计时数", "${applicationName}，记录另计时数"] } },
+        "zh-Hant" : { "stringSet" : { "state" : "translated", "values" : ["在 ${applicationName} 記錄另計時數", "${applicationName}，記錄另計時數"] } }
       }
     },
     "Record service time in ${applicationName}" : {
@@ -24,7 +32,15 @@
         "de" : { "stringSet" : { "state" : "translated", "values" : ["Erfasse Predigtdienst in ${applicationName}", "Trage Predigtdienstzeit in ${applicationName} ein"] } },
         "fr" : { "stringSet" : { "state" : "translated", "values" : ["Enregistre du temps de prédication dans ${applicationName}", "Ajoute de la prédication dans ${applicationName}"] } },
         "pt-BR" : { "stringSet" : { "state" : "translated", "values" : ["Registre meu tempo de pregação no ${applicationName}", "Adicione tempo de pregação no ${applicationName}"] } },
-        "ko" : { "stringSet" : { "state" : "translated", "values" : ["${applicationName}에 봉사 시간 기록해 줘", "${applicationName}에서 봉사 시간 추가해 줘"] } }
+        "ko" : { "stringSet" : { "state" : "translated", "values" : ["${applicationName}에 봉사 시간 기록해 줘", "${applicationName}에서 봉사 시간 추가해 줘"] } },
+        "it" : { "stringSet" : { "state" : "translated", "values" : ["Registra il tempo di servizio in ${applicationName}", "${applicationName}, registra il tempo di servizio"] } },
+        "nl" : { "stringSet" : { "state" : "translated", "values" : ["Registreer velddiensttijd in ${applicationName}", "${applicationName}, registreer velddiensttijd"] } },
+        "pl" : { "stringSet" : { "state" : "translated", "values" : ["Zapisz czas służby w ${applicationName}", "${applicationName}, zapisz czas służby"] } },
+        "cs" : { "stringSet" : { "state" : "translated", "values" : ["Zapiš čas ve službě v aplikaci ${applicationName}", "${applicationName}, zapiš čas ve službě"] } },
+        "sv" : { "stringSet" : { "state" : "translated", "values" : ["Registrera tjänstetid i ${applicationName}", "${applicationName}, registrera tjänstetid"] } },
+        "tr" : { "stringSet" : { "state" : "translated", "values" : ["${applicationName} ile tarla hizmeti süresi kaydet", "${applicationName}, tarla hizmetimi kaydet"] } },
+        "zh-Hans" : { "stringSet" : { "state" : "translated", "values" : ["用 ${applicationName} 记录传道时间", "${applicationName}，记录传道时间"] } },
+        "zh-Hant" : { "stringSet" : { "state" : "translated", "values" : ["在 ${applicationName} 記錄傳道時數", "${applicationName}，記錄傳道時數"] } }
       }
     }
   },

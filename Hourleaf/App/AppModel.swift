@@ -1434,7 +1434,8 @@ final class AppModel: ObservableObject {
         case .english: settings.creditLabelEnglish = label
         case .russian: settings.creditLabelRussian = label
         case .ukrainian: settings.creditLabelUkrainian = label
-        case .japanese, .spanish, .german, .french, .brazilianPortuguese, .korean: return
+        case .japanese, .spanish, .german, .french, .brazilianPortuguese, .korean,
+             .italian, .dutch, .polish, .czech, .swedish, .turkish, .simplifiedChinese, .traditionalChinese: return
         }
     }
 

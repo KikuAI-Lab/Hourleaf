@@ -48,6 +48,14 @@ extension ReportLanguage {
         case .french: String(localized: "language.french")
         case .brazilianPortuguese: String(localized: "language.brazilian_portuguese")
         case .korean: String(localized: "language.korean")
+        case .italian: Locale.current.localizedString(forIdentifier: rawValue) ?? "Italiano"
+        case .dutch: Locale.current.localizedString(forIdentifier: rawValue) ?? "Nederlands"
+        case .polish: Locale.current.localizedString(forIdentifier: rawValue) ?? "Polski"
+        case .czech: Locale.current.localizedString(forIdentifier: rawValue) ?? "Čeština"
+        case .swedish: Locale.current.localizedString(forIdentifier: rawValue) ?? "Svenska"
+        case .turkish: Locale.current.localizedString(forIdentifier: rawValue) ?? "Türkçe"
+        case .simplifiedChinese: Locale.current.localizedString(forIdentifier: rawValue) ?? "简体中文"
+        case .traditionalChinese: Locale.current.localizedString(forIdentifier: rawValue) ?? "繁體中文"
         }
     }
 }

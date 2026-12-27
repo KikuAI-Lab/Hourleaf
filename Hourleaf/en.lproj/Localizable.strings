@@ -51,7 +51,7 @@
 "error.invalid_minutes" = "Minutes must be between 0 and 59.";
 "error.duration_too_large" = "The duration is too large for one entry.";
 "error.note_too_long" = "Keep the note under 280 characters.";
-"error.before_ledger_start" = "This date is earlier than your Hourleaf opening balance. Change the opening balance first.";
+"error.before_ledger_start" = "This date is before the first month tracked in Hourleaf. Choose a date in that month or later.";
 "error.notifications_denied" = "Notifications are disabled for Hourleaf. You can enable them in Settings.";
 "error.entry_command_invalid" = "This change is not valid for this entry.";
 "error.entry_not_found" = "This entry is no longer available.";
